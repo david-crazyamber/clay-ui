@@ -11,12 +11,12 @@
 | 界面数据 | XML 文件（如 `examples/shared/public/hud.xml`）：`@ndui/markup` 纯 JS XML 解析 + XML → UINode；Example 只传位置，`NDUI.load` 负责读取/解析/布局/生成 UI 数据 |
 | 胶水层 | `@ndui/glue`：只提供 render（WebGL/ClayGL/canvas）、输入消息归一化、纹理创建与回调上报；不解析 XML、不做布局、不含业务 |
 | 可选布局 | `@ndui/layout-taffy`：适配 TaffyJS 兼容运行时（`@taffyjs/wasm` / `@taffyjs/node` 或自定义加载器），不写死在核心 |
-| 渲染 | `@ndui/render-webgl`（原生 WebGL）与 `@ndui/render-claygl`（ClayGL 适配器，源码拷贝在 `packages/render-claygl/vendor/source/`（221 个文件），按需打包为 130 KB / 38 KB gzip 子集） |
+| 渲染 | `@ndui/render-webgl`（原生 WebGL）与 `@ndui/render-claygl`（ClayGL 适配器，源码内置于 `packages/render-claygl/vendor/source/`（221 个文件），适配器直接引用源码模块，由打包器整体参与分析） |
 | 文本 | 核心只定义 `TextMeasurer` 与 `drawText` 命令；`@ndui/text-canvas` 提供 Canvas 2D 测量与离屏栅格化，供两个 WebGL 后端复用，并支持小游戏注入 `createCanvas` |
 | 输入 | `@ndui/input-dom`（Pointer/Touch + DPR 归一化）、`@ndui/input-minigame`（wx/tt 触摸归一化） |
 | 坐标 | UI 逻辑坐标，左上原点；布局结果全部为绝对矩形，可序列化 |
 | 盒模型 | 全库 `border-box`（width/height 含 padding） |
-| 演示素材 | `assets/svg/*.svg` 为源，`tools/build-assets.mjs` 调 `rsvg-convert` 生成 `examples/shared/public/assets/*.png`（游戏 HUD：场景背景 / 九宫格面板与按钮 / 血条 / 技能与物品图标 / 角色与 Boss / 小地图 / 摇杆） |
+| 演示素材 | `examples/shared/svg/*.svg` 为源，`tools/build-assets.mjs` 调 `rsvg-convert` 生成 `examples/shared/public/assets/*.png`（游戏 HUD：场景背景 / 九宫格面板与按钮 / 血条 / 技能与物品图标 / 角色与 Boss / 小地图 / 摇杆） |
 | 测试 | Node 内置 `node:test`，Mock Backend 验证命令序列、命中与事件、XML 解析与 NDUI 门面；无头 Chrome CDP 实机验证两个 H5 游戏 HUD 示例（技能冷却、物品栏、任务滚动、主题、摇杆拖拽） |
 
 ## 里程碑
@@ -48,7 +48,7 @@
 - [x] `@ndui/core`：`NDUI` 门面（`load(xmlLocation)` 读取/解析/计算布局/生成 UI 数据）、`selected` 状态、XML 动作回调经胶水层上报
 - [x] `@ndui/glue`：H5 / 小游戏胶水层（render + 输入消息 + 回调上报 + 纹理加载）
 - [x] `examples/h5-claygl`、`examples/h5-webgl`：多界面游戏示例，全部由 `examples/shared/public/*.xml` 驱动 — 主页、关卡选择（20 个关卡圆点）、战斗 HUD、排行榜、商店、通关结算、失败结算、游戏圈；SVG 素材扩展到 7 张场景背景、菜单按钮/卡片/关卡圆点/头像/图标等
-- [x] `examples/weapp`、`examples/douyin`：使用 `createMinigameGlue` + `createNDUI` + XML 的入口源码 —— 未在真机/模拟器验证
+- [x] `examples/weapp`、`examples/douyin`：使用 `createMinigameGlue` + `createUI` + XML 的入口源码 —— 未在真机/模拟器验证
 
 ### M5 验证与发布准备 ✅
 - [x] core 平台 API 边界检查、包体 gzip 报告（全部低于预算）

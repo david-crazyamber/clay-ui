@@ -1,6 +1,6 @@
 {
   "name": "@ndui/markup",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "NDUI XML markup parser and XML to UINode mapper",
   "license": "MIT",
   "type": "module",
@@ -14,9 +14,14 @@
     },
     "./package.json": "./package.json"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json"
   },
-  "dependencies": {}
+  "dependencies": {},
+  "publishConfig": {
+    "access": "public"
+  }
 }

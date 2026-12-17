@@ -1,6 +1,6 @@
 {
   "name": "@ndui/input-minigame",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "NDUI input minigame package",
   "license": "MIT",
   "type": "module",
@@ -21,6 +21,9 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@ndui/core": "0.1.0"
+    "@ndui/core": "0.1.1"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -4,7 +4,7 @@ Types are exported from `@ndui/core`. All coordinates are UI logical pixels with
 
 ## Core
 
-### `createUI(config)` / `new UI(config)`
+### `createRawUI(config)` / `new UI(config)`
 
 ```ts
 interface UIConfig {
@@ -130,7 +130,7 @@ Async cache with states `idle | loading | ready | error`: `load(key)`, `get(key)
 
 ## NDUI 门面（推荐入口）
 
-`@ndui/core` 导出 `createNDUI(config)` / `new NDUI(config)`，负责把 XML 界面数据 + 核心能力 + 胶水层组装成完整 UI。
+`@ndui/core` 导出 `createUI(config)` / `new NDUI(config)`，负责把 XML 界面数据 + 核心能力 + 胶水层组装成完整 UI。
 
 ```ts
 interface NDUIConfig {
@@ -159,7 +159,7 @@ interface NDUIConfig {
 
 - XML 里的 `on-click="action"` 等动作在事件命中/冒泡时通过 `glue.reportCallback({ action, event })` 上报给 Example；`event` 是当前派发时刻的快照（含 `target`、`currentTarget`、`x/y`、`pointerId`）。
 - `selected` 状态：`UINode.selected` 或 `setSelected(id, bool)`；样式叠加顺序为 主题 → 节点样式 → `normal` → `selected` → `hover` → `pressed` → `disabled`。
-- 低层 `createUI(config)` / `UI` 仍保留，用于直接构造 `UINode` 的测试与编程场景（`config.onAction` 可接管动作回调）。
+- 低层 `createRawUI(config)` / `UI` 仍保留，用于直接构造 `UINode` 的测试与编程场景（`config.onAction` 可接管动作回调）。
 
 ## @ndui/markup（XML 界面描述）
 
@@ -220,7 +220,7 @@ interface GlueLayer extends PlatformGlue {
 Options: `{ canvas, dpr?, clearColor?, autoClear?, textRasterizer?, textMeasurer?, ... }`. Both expose `drawCalls`, `quadCount`, `textMeasurer`, `gl`.
 
 - WebGL: batches consecutive quads by texture, single-quad nine-slice fragment UV mapping, scissor clip stack, white 1×1 texture for solid quads.
-- ClayGL: same shader pushed through ClayGL `Renderer.renderPass` with a dynamic `Geometry` / `Mesh` / `Material` / `Texture2D`. The vendored ClayGL subset (Renderer, Shader, Mesh, Material, Geometry, Texture2D) is bundled from the in-repo source at `packages/render-claygl/vendor/source/` into `packages/render-claygl/vendor/claygl.js` via `npm run vendor:claygl`.
+- ClayGL: same shader pushed through ClayGL `Renderer.renderPass` with a dynamic `Geometry` / `Mesh` / `Material` / `Texture2D`. The ClayGL source lives in `packages/render-claygl/vendor/source/src/` (Renderer, Shader, Mesh, Material, Geometry, Texture2D and dependencies) and is imported directly by the adapter, so bundlers analyze the real source modules.
 
 ### `@ndui/input-dom`
 

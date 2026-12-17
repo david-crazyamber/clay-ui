@@ -8,7 +8,7 @@ import {
 } from '../packages/markup/dist/index.js';
 import {
   createDefaultTextMeasurer,
-  createNDUI
+  createUI
 } from '../packages/core/dist/index.js';
 import { createFlexLayoutProvider } from '../packages/layout-flex/dist/index.js';
 import { MockBackend } from './helpers/mock-backend.mjs';
@@ -210,7 +210,7 @@ const pointer = (type, x, y, extra = {}) => ({
 
 test('NDUI.load reads XML via library, resolves textures through glue, and computes layout', async () => {
   const { glue, calls, backend } = createFakeGlue();
-  const ndui = createNDUI({
+  const ndui = createUI({
     glue,
     layout: createFlexLayoutProvider(),
     width: 200,
@@ -277,7 +277,7 @@ test('NDUI.load reads XML via library, resolves textures through glue, and compu
 
 test('NDUI routes XML action callbacks through glue to the example and back to UI', async () => {
   const { glue, calls, backend } = createFakeGlue();
-  const ndui = createNDUI({
+  const ndui = createUI({
     glue,
     layout: createFlexLayoutProvider(),
     width: 200,
@@ -335,7 +335,7 @@ test('NDUI action message includes pointer metadata for drag actions', async () 
   const xml = `<screen id="root" style="padding: 10px">
     <panel id="pad" style="width: 100px; height: 100px" on-pointer-down="dragStart" on-pointer-move="dragMove" on-pointer-up="dragEnd" />
   </screen>`;
-  const ndui = createNDUI({ glue, layout: createFlexLayoutProvider(), width: 120, height: 120 });
+  const ndui = createUI({ glue, layout: createFlexLayoutProvider(), width: 120, height: 120 });
   await ndui.load('/pad.xml', { readText: async () => xml });
   const seen = [];
   glue.onCallback(({ action, event }) => {

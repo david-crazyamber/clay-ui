@@ -1,6 +1,6 @@
 {
   "name": "ndui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -11,6 +11,7 @@
     "build": "node tools/build.mjs",
     "build:packages": "node tools/build.mjs",
     "test": "npm run build && npm run check && node --test tests/*.test.mjs",
+    "publish:packages": "npm run build && node tools/publish-packages.mjs",
     "assets": "node tools/build-assets.mjs",
     "check:boundaries": "node tools/check-boundaries.mjs",
     "check": "npm run check:boundaries && node tools/size-report.mjs",
@@ -18,8 +19,7 @@
     "build:examples": "npm run build && vite build",
     "preview": "vite preview",
     "build:claygl": "vite build --config vite.claygl.config.ts",
-    "preview:claygl": "vite preview --config vite.claygl.config.ts --port 4173 --strictPort",
-    "vendor:claygl": "node tools/build-claygl-vendor.mjs"
+    "preview:claygl": "vite preview --config vite.claygl.config.ts --port 4173 --strictPort"
   },
   "devDependencies": {
     "@taffyjs/wasm": "^0.0.3",

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   createDefaultTextMeasurer,
-  createUI,
+  createRawUI,
   normalizeInsets,
   parseColor,
   ResourceCache,
@@ -13,7 +13,7 @@ import { createFlexLayoutProvider } from '../packages/layout-flex/dist/index.js'
 import { MockBackend } from './helpers/mock-backend.mjs';
 
 function makeUI(root, extra = {}) {
-  return createUI({
+  return createRawUI({
     root,
     layout: createFlexLayoutProvider(),
     textMeasurer: createDefaultTextMeasurer(),

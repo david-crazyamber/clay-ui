@@ -1,4 +1,4 @@
-import { createNDUI, type Theme, type UIEvent } from '@ndui/core';
+import { createUI, type Theme, type UIEvent } from '@ndui/core';
 import { createFlexLayoutProvider } from '@ndui/layout-flex';
 import type { GlueLayer } from '@ndui/glue';
 
@@ -94,7 +94,7 @@ interface JoystickState {
 export async function startDemo(kind: BackendKind, glue: GlueLayer): Promise<void> {
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  const ndui = createNDUI({
+  const ndui = createUI({
     glue,
     layout: createFlexLayoutProvider(),
     theme: THEMES.dusk,

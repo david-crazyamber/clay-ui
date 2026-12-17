@@ -1,5 +1,8 @@
 export * from './types.js';
+export { FONT_SIZES } from '@ndui/markup';
 export * from './color.js';
+export * from './tween.js';
+export * from './animate.js';
 export * from './style.js';
 export * from './text.js';
 export * from './resource.js';

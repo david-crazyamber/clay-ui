@@ -1,5 +1,7 @@
 import { loadMarkup, type MarkupNode } from '@ndui/markup';
+import { createStyleTween, type TweenOptions, type TweenStylePatch } from './animate.js';
 import { createDefaultTextMeasurer } from './text.js';
+import { TweenManager, type Tween } from './tween.js';
 import { UI } from './ui.js';
 import type {
   AppearanceOverride,
@@ -55,6 +57,12 @@ function resolveAssetLocation(baseLocation: string, ref: string): string {
   return normalizePath(dir + ref);
 }
 
+interface ActiveTween {
+  id: string;
+  props: Set<string>;
+  tween: Tween;
+}
+
 function materializeNode(
   node: MarkupNode,
   textures: Map<string, TextureHandle>
@@ -100,6 +108,9 @@ export class NDUI {
   private readonly unsubscribeInput: () => void;
   private ui: UI | null = null;
   private textures = new Map<string, TextureHandle>();
+  private readonly tweenManager = new TweenManager();
+  private activeTweens = new Set<ActiveTween>();
+  private lastTweenTime: number | null = null;
 
   constructor(config: NDUIConfig) {
     this.glue = config.glue;
@@ -151,6 +162,8 @@ export class NDUI {
     this.textures = textures;
 
     const root = materializeNode(parsed.root, textures);
+    this.stopTweens();
+    this.lastTweenTime = null;
     const ui = new UI({
       root,
       layout: this.layoutProvider,
@@ -197,7 +210,62 @@ export class NDUI {
 
   render(options: { force?: boolean; time?: number } = {}): boolean {
     if (!this.ui) return false;
+    this.advanceTweens(options.time ?? Date.now());
     return this.ui.render(this.glue.backend, options);
+  }
+
+  private advanceTweens(time: number): void {
+    const previous = this.lastTweenTime;
+    this.lastTweenTime = time;
+    if (previous == null) {
+      if (this.tweenManager.size > 0) this.tweenManager.update(0);
+      return;
+    }
+    if (this.tweenManager.size === 0) return;
+    this.tweenManager.update(Math.max(0, time - previous));
+  }
+
+  tween(id: string, to: TweenStylePatch, options: TweenOptions = {}): Tween {
+    const ui = this.requireUI();
+    const resolved = ui.getResolvedStyle(id);
+    if (!resolved) throw new Error(`Unknown UINode id: ${id}`);
+    const keys = Object.entries(to)
+      .filter(([, value]) => value !== undefined)
+      .map(([key]) => key);
+    const entry: ActiveTween = { id, props: new Set(keys), tween: null as unknown as Tween };
+    const tween = createStyleTween(
+      id,
+      to,
+      resolved.style,
+      {
+        ...options,
+        onComplete: () => {
+          this.activeTweens.delete(entry);
+          options.onComplete?.();
+        }
+      },
+      (patch) => ui.setStyle(id, patch)
+    );
+    entry.tween = tween;
+    for (const active of [...this.activeTweens]) {
+      if (active.id !== id) continue;
+      if (!keys.some((key) => active.props.has(key))) continue;
+      active.tween.stop();
+      this.activeTweens.delete(active);
+    }
+    this.activeTweens.add(entry);
+    this.tweenManager.add(tween);
+    return tween;
+  }
+
+  stopTweens(id?: string): void {
+    for (const entry of [...this.activeTweens]) {
+      if (id == null || entry.id === id) {
+        entry.tween.stop();
+        this.activeTweens.delete(entry);
+      }
+    }
+    if (id == null) this.tweenManager.clear();
   }
 
   invalidate(): void {
@@ -279,11 +347,13 @@ export class NDUI {
 
   destroy(): void {
     this.unsubscribeInput();
+    this.stopTweens();
+    this.lastTweenTime = null;
     this.ui = null;
     this.textures.clear();
   }
 }
 
-export function createNDUI(config: NDUIConfig): NDUI {
+export function createUI(config: NDUIConfig): NDUI {
   return new NDUI(config);
 }

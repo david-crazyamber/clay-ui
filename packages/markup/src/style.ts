@@ -1,4 +1,19 @@
-type StyleValueType = 'dimension' | 'number' | 'edges' | 'color' | 'string' | 'fontWeight' | 'enum';
+type StyleValueType = 'dimension' | 'number' | 'edges' | 'color' | 'string' | 'fontWeight' | 'fontLevel' | 'enum';
+
+export const FONT_SIZES: Record<number, number> = {
+  1: 6,
+  2: 12,
+  3: 18,
+  4: 24,
+  5: 30,
+  6: 36,
+  7: 42,
+  8: 48,
+  9: 54,
+  10: 60,
+  11: 66,
+  12: 72
+};
 
 interface StyleProperty {
   key: string;
@@ -69,6 +84,7 @@ export const STYLE_PROPERTIES: Record<string, StyleProperty> = {
   color: { key: 'color', type: 'color' },
   'font-family': { key: 'fontFamily', type: 'string' },
   'font-size': { key: 'fontSize', type: 'number' },
+  font: { key: 'fontSize', type: 'fontLevel' },
   'font-weight': { key: 'fontWeight', type: 'fontWeight' },
   'line-height': { key: 'lineHeight', type: 'number' },
   'text-align': { key: 'textAlign', type: 'enum', values: ['left', 'center', 'right'] },
@@ -118,6 +134,13 @@ function parseValue(prop: StyleProperty, raw: string): unknown {
       return parseLengthNumber(value, prop.key);
     case 'edges':
       return parseEdges(value, prop.key);
+    case 'fontLevel': {
+      const level = Number(value);
+      if (!/^\d+$/.test(value) || level < 1 || level > 12) {
+        throw new Error(`Invalid font level "${value}" (expected 1-12)`);
+      }
+      return FONT_SIZES[level];
+    }
     case 'fontWeight': {
       if (value === 'normal' || value === 'bold') return value;
       const n = Number(value);

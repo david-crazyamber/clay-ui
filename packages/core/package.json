@@ -1,6 +1,6 @@
 {
   "name": "@ndui/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "NDUI core package",
   "license": "MIT",
   "type": "module",
@@ -21,6 +21,9 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@ndui/markup": "0.1.0"
+    "@ndui/markup": "0.1.1"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

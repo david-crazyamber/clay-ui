@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const svgDir = path.join(root, 'assets', 'svg');
+const svgDir = path.join(root, 'examples', 'shared', 'svg');
 const outDir = path.join(root, 'examples', 'shared', 'public', 'assets');
 
 mkdirSync(outDir, { recursive: true });

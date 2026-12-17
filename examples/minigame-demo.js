@@ -1,4 +1,4 @@
-import { createNDUI } from '@ndui/core';
+import { createUI } from '@ndui/core';
 import { createFlexLayoutProvider } from '@ndui/layout-flex';
 import { createMinigameGlue } from '@ndui/glue/minigame';
 
@@ -26,7 +26,7 @@ export async function bootMinigameDemo(options) {
     clearColor: '#070d1b'
   });
 
-  const ndui = createNDUI({
+  const ndui = createUI({
     glue,
     layout: createFlexLayoutProvider(),
     width: screenWidth,

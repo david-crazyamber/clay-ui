@@ -32,7 +32,7 @@ export default defineConfig({
         codeSplitting: {
           includeDependenciesRecursively: false,
           groups: [
-            { name: 'claygl-vendor', test: /packages[\\/]render-claygl[\\/]vendor/, priority: 30 },
+            { name: 'claygl', test: /packages[\\/]render-claygl[\\/]vendor[\\/]source[\\/]/, priority: 30 },
             { name: 'ndui-render-claygl', test: /packages[\\/]render-claygl[\\/]/, priority: 20 },
             { name: 'ndui-core', test: /packages[\\/]core[\\/]/, priority: 20 },
             { name: 'ndui-markup', test: /packages[\\/]markup[\\/]/, priority: 20 },

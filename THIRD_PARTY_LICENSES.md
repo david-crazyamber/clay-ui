@@ -1,6 +1,6 @@
 # Third-party licenses
 
-## ClayGL (packages/render-claygl/vendor/source/ and packages/render-claygl/vendor/claygl.js)
+## ClayGL (packages/render-claygl/vendor/source/ and packages/render-claygl/vendor/source/)
 
 ```
 Copyright (c) 2014, Yi Shen

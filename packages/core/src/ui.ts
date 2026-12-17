@@ -684,6 +684,6 @@ export class UI {
   }
 }
 
-export function createUI(config: UIConfig): UI {
+export function createRawUI(config: UIConfig): UI {
   return new UI(config);
 }

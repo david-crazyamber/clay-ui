@@ -1,6 +1,6 @@
 {
   "name": "@ndui/render-claygl",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "NDUI render claygl package",
   "license": "MIT",
   "type": "module",
@@ -22,7 +22,10 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@ndui/core": "0.1.0",
-    "@ndui/text-canvas": "0.1.0"
+    "@ndui/core": "0.1.1",
+    "@ndui/text-canvas": "0.1.1"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

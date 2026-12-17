@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NDUI 开发者使用指南</title>
+<style>
+  :root {
+    --bg: #f7f8fc;
+    --paper: #ffffff;
+    --ink: #172033;
+    --muted: #647089;
+    --line: #e2e7f0;
+    --code-bg: #111827;
+    --code-ink: #e5edff;
+    --accent: #4f46e5;
+    --accent-soft: #eef2ff;
+    --cyan: #0e7490;
+    --amber: #b45309;
+    --green: #15803d;
+    --red: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre {
+    font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  code {
+    background: #eef1f8;
+    color: #334155;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-ink);
+    padding: 16px 18px;
+    border-radius: 12px;
+    overflow: auto;
+    line-height: 1.55;
+    font-size: 13px;
+    margin: 12px 0 18px;
+  }
+  pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+  .layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: 100vh; }
+  aside {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow: auto;
+    background: #0f172a;
+    color: #cbd5e1;
+    padding: 22px 16px 40px;
+  }
+  aside .brand { color: #fff; font-weight: 800; font-size: 18px; letter-spacing: .5px; }
+  aside .brand small { display: block; color: #93a4c8; font-weight: 500; font-size: 12px; margin-top: 3px; }
+  aside nav { margin-top: 20px; display: flex; flex-direction: column; gap: 2px; }
+  aside nav a {
+    color: #b7c4dd;
+    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    display: block;
+  }
+  aside nav a:hover { color: #fff; background: rgba(255,255,255,.07); text-decoration: none; }
+  aside nav a.active { color: #fff; background: #312e81; }
+  aside nav .group { color: #64748b; font-size: 11px; font-weight: 700; letter-spacing: .08em; margin: 14px 10px 4px; }
+  main { padding: 30px clamp(20px, 4vw, 56px) 80px; max-width: 1120px; width: 100%; }
+  header.hero {
+    background: linear-gradient(135deg, #1e1b4b, #312e81 55%, #155e75);
+    color: #fff;
+    border-radius: 18px;
+    padding: 30px 32px;
+    margin-bottom: 26px;
+  }
+  header.hero h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: .3px; }
+  header.hero p { margin: 0; color: #dbeafe; max-width: 820px; }
+  header.hero .meta { margin-top: 14px; color: #a5b4fc; font-size: 12px; }
+  section { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px; margin: 18px 0; }
+  section > h2 { margin: 0 0 12px; font-size: 21px; border-bottom: 2px solid var(--accent-soft); padding-bottom: 8px; }
+  h3 { font-size: 16px; margin: 22px 0 8px; color: #1e293b; }
+  h4 { font-size: 14px; margin: 16px 0 6px; color: #334155; }
+  p { margin: 8px 0 12px; }
+  ul, ol { padding-left: 22px; margin: 8px 0 14px; }
+  li { margin: 3px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 18px; font-size: 13px; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; vertical-align: top; text-align: left; }
+  th { background: #f1f5fb; font-weight: 700; white-space: nowrap; }
+  td code { white-space: nowrap; }
+  .tag {
+    display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    margin-left: 4px; vertical-align: 1px;
+  }
+  .tag.ok { background: #dcfce7; color: #166534; }
+  .tag.no { background: #fee2e2; color: #991b1b; }
+  .tag.warn { background: #fef3c7; color: #92400e; }
+  .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 8px; margin: 12px 0 16px; }
+  .callout.warn { border-color: #f59e0b; background: #fffbeb; }
+  .callout.no { border-color: #ef4444; background: #fef2f2; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fbfcfe; }
+  .card h4 { margin-top: 0; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+  .pill { background: #eef2ff; color: #3730a3; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; }
+  .arch {
+    display: grid; grid-template-rows: auto auto auto; gap: 10px; margin: 14px 0 18px;
+  }
+  .arch .box { border: 2px solid #c7d2fe; background: #eef2ff; border-radius: 12px; padding: 10px 14px; }
+  .arch .box strong { display: block; margin-bottom: 2px; }
+  .arch .box.data { border-color: #86efac; background: #f0fdf4; }
+  .arch .box.glue { border-color: #fcd34d; background: #fffbeb; }
+  .arch .arrow { text-align: center; color: #64748b; font-size: 12px; }
+  .kbd { border: 1px solid #cbd5e1; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: 12px; background: #fff; }
+  .footer { color: var(--muted); font-size: 12px; margin-top: 28px; text-align: center; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: relative; height: auto; }
+    aside nav { flex-direction: row; flex-wrap: wrap; }
+    aside nav .group { width: 100%; }
+    .grid2 { grid-template-columns: 1fr; }
+  }
+  @media print {
+    aside { display: none; }
+    .layout { grid-template-columns: 1fr; }
+    section { break-inside: avoid; box-shadow: none; }
+    main { max-width: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">NDUI<small>开发者使用指南 · v0.1</small></div>
+    <nav id="toc">
+      <a href="#overview">概览</a>
+      <div class="group">入门</div>
+      <a href="#quickstart">快速开始</a>
+      <a href="#architecture">架构与职责</a>
+      <a href="#workflow">加载与渲染流程</a>
+      <div class="group">XML 界面数据</div>
+      <a href="#xml-basics">XML 语法与规则</a>
+      <a href="#elements">标签 / 控件约定</a>
+      <a href="#attributes">XML 属性总表</a>
+      <a href="#patterns">常用控件写法</a>
+      <div class="group">样式</div>
+      <a href="#style-syntax">style 写法与单位</a>
+      <a href="#style-layout">布局属性</a>
+      <a href="#style-visual">视觉与文本属性</a>
+      <a href="#style-states">状态、主题与角色</a>
+      <a href="#style-unsupported">不支持 / 不在子集内的写法</a>
+      <div class="group">布局与渲染</div>
+      <a href="#layout-rules">布局规则</a>
+      <a href="#text">文本与测量</a>
+      <a href="#textures">纹理、九宫格与资源</a>
+      <a href="#clipping">裁剪、层级与命中</a>
+      <div class="group">交互</div>
+      <a href="#events">事件与回调</a>
+      <a href="#pointer">指针捕获与拖拽</a>
+      <div class="group">接入与 API</div>
+      <a href="#layout-provider">布局 Provider：flex-js / TaffyJS</a>
+      <a href="#glue">胶水层与渲染后端</a>
+      <a href="#claygl">ClayGL 与外部业务层</a>
+      <a href="#api">NDUI API 参考</a>
+      <a href="#examples">示例项目与命令</a>
+      <a href="#limits">已知限制与 FAQ</a>
+      <a href="#license">许可证与第三方声明</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <h1>NDUI 开发者使用指南</h1>
+      <p>用 XML 描述游戏界面，交给 NDUI 核心库计算布局、生成渲染命令与处理交互；通过可替换的布局 Provider、渲染后端和平台胶水层运行在 H5、微信/抖音小游戏或自定义环境中。</p>
+      <div class="meta">适用版本：v0.1 · 默认布局：纯 JS Flexbox（无 WASM）；可选 TaffyJS；默认 H5 后端：ClayGL / 原生 WebGL</div>
+    </header>
+
+    <section id="overview">
+      <h2>1. 概览</h2>
+      <p>NDUI 分为四块，各自职责明确：</p>
+      <div class="arch">
+        <div class="box"><strong>Example / 业务层</strong>读取 hud.xml 等界面数据、实例化 NDUI 与胶水层、维护游戏状态与回调、在回调里调用 <code>ndui.setText / setStyle / setVisible …</code> 修改界面。</div>
+        <div class="arrow">▼ 调用 API / render / 事件回传</div>
+        <div class="box"><strong>NDUI 核心库 (@ndui/markup + @ndui/core)</strong>读取并解析 XML → 生成 UINode 树 → 计算布局 → 生成绘制命令 → 命中检测 / 事件分发 / 状态与脏标记。核心不引用场景平台 DOM / GL API。</div>
+        <div class="arrow">▼ 绘制命令 / 输入消息 / 回调消息</div>
+        <div class="box glue"><strong>胶水层 (@ndui/glue)</strong>平台适配：render（WebGL / ClayGL / 小游戏 canvas）、鼠标/键盘/触摸输入归一化、图片加载并 <code>createTexture</code>、回调上报给 Example。</div>
+        <div class="box data"><strong>界面数据</strong>XML 文件 + 图片素材。XML 里只写结构、样式、文字、纹理引用与动作名；动作逻辑在 Example 注册。</div>
+      </div>
+      <h3>它不是 HTML</h3>
+      <p>NDUI 的界面文件是 <strong>XML + 类 HTML 的标签写法</strong>，不是浏览器 HTML 子集：解析器不实现 DOM/CSS/选择器，标签只是节点的语义化命名，<code>&lt;button&gt;</code> 与 <code>&lt;panel&gt;</code> 在核心中没有不同的内置行为；<code>style</code> 属性是 NDUI 自己定义的 CSS 风格子集。</p>
+    </section>
+
+    <section id="quickstart">
+      <h2>2. 快速开始</h2>
+      <h3>安装与构建</h3>
+      <pre><code>npm install
+npm run build          # 编译 packages/*
+npm test               # 构建 + 边界检查 + 包体报告 + node:test
+npm run dev            # 启动 H5 示例（Vite，默认 5173）</code></pre>
+
+      <h3>最简 H5 接入（ClayGL 后端）</h3>
+      <pre><code>import { createUI } from '@ndui/core';
+import { createFlexLayoutProvider } from '@ndui/layout-flex';
+import { createH5ClayGLGlue } from '@ndui/glue/claygl';
+
+const canvas = document.getElementById('stage');
+const dpr = Math.min(window.devicePixelRatio || 1, 2);
+const glue = createH5ClayGLGlue({ canvas, clearColor: '#070d1b', dpr });
+
+const ndui = createUI({
+  glue,
+  layout: createFlexLayoutProvider(),
+  theme: {},
+  width: window.innerWidth,
+  height: window.innerHeight,
+  dpr
+});
+
+// 所有 XML 动作名（on-click="..." 等）都会通过胶水层上报到这里
+glue.onCallback(({ action, event }) => {
+  if (action === 'startGame') {
+    ndui.load('/home.xml');
+  }
+  if (action === 'castSkill') {
+    ndui.setText('toast', `施放 ${event.currentTarget.id}`);
+  }
+});
+
+await ndui.load('/home.xml');
+
+window.addEventListener('resize', () => {
+  ndui.resize(window.innerWidth, window.innerHeight,
+    Math.min(window.devicePixelRatio || 1, 2));
+});
+
+requestAnimationFrame(function frame(time) {
+  ndui.render({ time });   // 仅在脏标记存在时真正重绘
+  requestAnimationFrame(frame);
+});</code></pre>
+      <p>把 <code>createH5ClayGLGlue</code> 换成 <code>createH5WebGLGlue</code>（同为 <code>@ndui/glue/webgl</code>）即可切换到原生 WebGL 后端，XML 与业务代码不用改。也可以使用 <code>createH5Glue({ canvas, renderer: 'webgl' | 'claygl' })</code>。</p>
+
+      <h3>最小 XML 文件</h3>
+      <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;screen id="root" style="flex-direction: column; padding: 16px; gap: 12px; background-color: #0b1224"&gt;
+  &lt;text id="title" role="title" style="font-size: 24px; font-weight: 800"&gt;Hello NDUI&lt;/text&gt;
+  &lt;image id="logo" src="assets/logo.png" style="width: 64px; height: 64px" /&gt;
+  &lt;button
+    id="start-btn"
+    src="assets/menu-btn-primary.png"
+    hover-src="assets/menu-btn-primary-hover.png"
+    pressed-src="assets/menu-btn-primary-pressed.png"
+    nine-slice="18"
+    style="height: 52px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 8px"
+    on-click="startGame"
+  &gt;
+    &lt;text role="title" style="font-size: 16px; font-weight: 800"&gt;开始游戏&lt;/text&gt;
+  &lt;/button&gt;
+&lt;/screen&gt;</code></pre>
+      <p>示例项目把 XML 放在 <code>examples/shared/public/</code>，通过 Vite 的 <code>publicDir</code> 以 <code>/home.xml</code>、<code>/assets/*.png</code> 提供。</p>
+    </section>
+
+    <section id="architecture">
+      <h2>3. 架构与职责</h2>
+      <table>
+        <thead><tr><th>组件 / 包</th><th>职责</th><th>不要放进去的东西</th></tr></thead>
+        <tbody>
+          <tr><td><code>Example / 业务层</code></td><td>知道 XML 与资源的路径；实例化 NDUI 与胶水层；维护游戏状态；注册 <code>glue.onCallback</code>；在回调里调用 NDUI API 修改界面；帧循环与 resize。</td><td>XML 解析、布局算法、GL 调用、直接操作纹理句柄内部结构。</td></tr>
+          <tr><td><code>@ndui/markup</code></td><td>纯 JS XML 解析器、样式属性解析、XML → <code>UINode</code> 映射；默认用 <code>fetch</code> 读 XML（可注入 <code>readText</code>）。</td><td>布局计算、渲染、业务逻辑。</td></tr>
+          <tr><td><code>@ndui/core</code></td><td><code>createUI</code> 门面：<code>load</code> 解析 XML、解析纹理引用、生成 UINode 树与布局；节点树 / 状态 / 主题 / 布局编排 / 渲染命令 / 命中检测 / 事件分发 / 指针捕获 / 资源缓存。</td><td><code>window</code> / <code>document</code> / <code>gl.</code> / <code>wx.</code> / <code>tt.</code> 等平台 API。</td></tr>
+          <tr><td><code>@ndui/layout-flex</code></td><td>纯 JS Flexbox + Block 布局 Provider（默认）。</td><td>WASM、平台 API。</td></tr>
+          <tr><td><code>@ndui/layout-taffy</code></td><td>TaffyJS 兼容运行时适配器（可选）。</td><td>写死 <code>@taffyjs/wasm</code> 加载方式。</td></tr>
+          <tr><td><code>@ndui/text-canvas</code></td><td>Canvas 2D 文本测量 <code>CanvasTextMeasurer</code> 与离屏栅格化 <code>CanvasTextRasterizer</code>（小游戏可注入 <code>createCanvas</code>）。</td><td>布局与渲染主循环。</td></tr>
+          <tr><td><code>@ndui/render-webgl</code></td><td>原生 WebGL 后端：批量 Quad、单 Quad 九宫格、文本纹理、scissor 裁剪、<code>createTexture</code>。</td><td>XML/业务逻辑。</td></tr>
+          <tr><td><code>@ndui/render-claygl</code></td><td>ClayGL 渲染后端：使用包内 ClayGL 源码（<code>vendor/source/src</code>）构建动态 Mesh / Material / Shader / Texture2D 并提交绘制。</td><td>XML/业务逻辑；不依赖外部 ClayGL 安装。</td></tr>
+          <tr><td><code>@ndui/input-dom</code> / <code>@ndui/input-minigame</code></td><td>把 DOM Pointer/Touch、小游戏 <code>wx/tt</code> 触摸事件归一化成统一指针事件。</td><td>UI 树与命中逻辑。</td></tr>
+          <tr><td><code>@ndui/glue</code></td><td>平台胶水层：组合渲染后端 + 输入 + 纹理加载 + 回调上报。</td><td>XML 解析、布局、游戏状态。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="workflow">
+      <h2>4. 加载与渲染流程</h2>
+      <pre><code>XML 文件 ── NDUI.load(location) ──▶ markup 解析（读取 XML / 样式 / 属性 / 形状引用）
+                                      │
+                                      ├─ 相对 XML 位置解析 src 路径
+                                      ├─ 调用 glue.loadTexture(url)
+                                      │    └─ Image 加载 → RenderBackend.createTexture(source) → TextureHandle
+                                      ├─ 生成 UINode 树，把纹理句柄回填到节点 / states
+                                      ├─ 创建内部 UI（传入 LayoutProvider / TextMeasurer / onAction）
+                                      └─ 立即计算一次布局（生成完整 UI 数据）
+
+每帧：ndui.render({ time }) ─▶ UI 脏标记检查
+        ├─ LayoutProvider.computeLayout(root, viewport, measurer)
+        ├─ 遍历节点生成 RenderBackend 命令：drawQuad / drawNineSlice / drawText / pushClip / popClip
+        └─ RenderBackend 执行绘制（WebGL / ClayGL）
+
+用户输入：InputBackend ─▶ glue 转发 ─▶ UI.handlePointerEvent
+        ├─ hitTest（考虑 zIndex、裁剪、pointerEvents）
+        ├─ 事件路径 capture → target → bubble
+        └─ 节点 actions（on-click="xxx"）→ glue.reportCallback({ action, event }) → Example 回调</code></pre>
+      <p><code>NDUI.load</code> 可以多次调用切换界面（示例里每个画面一个 XML，调用 <code>showScreen(name)</code> 替换整棵 UI 树）。每次 <code>load</code> 后旧的 UI 被新 UI 替换，但 <code>glue.onCallback</code> 注册的回调与游戏状态继续有效。</p>
+    </section>
+
+    <section id="xml-basics">
+      <h2>5. XML 语法与规则</h2>
+      <h3>解析器支持</h3>
+      <ul>
+        <li>XML 声明（<code>&lt;?xml ... ?&gt;</code>）、注释 <code>&lt;!-- ... --&gt;</code>、CDATA <code>&lt;![CDATA[...]]&gt;</code></li>
+        <li>自闭合标签 <code>&lt;image ... /&gt;</code>、成对标签、嵌套元素</li>
+        <li>实体：<code>&amp;amp; &amp;lt; &amp;gt; &amp;quot; &amp;apos;</code> 与数字实体 <code>&amp;#123;</code> / <code>&amp;#x1F;</code></li>
+        <li>属性必须加引号（单/双引号均可），重复属性会报错</li>
+        <li>错误信息带行列号，例如 <code>XML parse error at 12:5: closing tag ...</code></li>
+      </ul>
+      <h3>不支持的 XML 特性</h3>
+      <ul>
+        <li>DTD / 命名空间（<code>xmlns</code> 只是普通属性，不解析）</li>
+        <li>HTML 风格的省略闭合、无引号属性、void 标签（必须写 <code>/&gt;</code>）</li>
+        <li>浏览器 HTML 实体全集（只支持上面列出的 XML 实体与数字实体）</li>
+      </ul>
+      <h3>id 规则</h3>
+      <ul>
+        <li><code>id</code> 可选。省略时解析器自动生成 <code>__auto_N</code>；需要业务代码操作（<code>setText / getRect / selectLevel …</code>）的节点必须写显式 <code>id</code>。</li>
+        <li>显式 <code>id</code> 在同一文档内必须唯一，重复会在解析阶段报错。</li>
+      </ul>
+      <h3>文字内容</h3>
+      <ul>
+        <li><code>&lt;text&gt;内容&lt;/text&gt;</code>：标签内容作为文本，首尾空白去掉、连续空白折叠为一个空格。</li>
+        <li>任意标签都可以写 <code>text="..."</code> 属性；<code>&lt;text&gt;</code> 同时写了内容与 <code>text</code> 属性时，<code>text</code> 属性优先。</li>
+        <li>非 <code>&lt;text&gt;</code> 标签里的子元素会被当作 UI 子节点；不要放编辑器缩进之外的文本。</li>
+      </ul>
+    </section>
+
+    <section id="elements">
+      <h2>6. 标签 / 控件约定</h2>
+      <div class="callout"><strong>重要：</strong>解析器对标签名不做白名单校验，任何合法 XML 标签名都会生成一个 <code>UINode</code>（<code>&lt;text&gt;</code> 有“把标签内容当文字”的唯一特殊处理）。下面的标签是示例与推荐约定，方便阅读；控件行为由属性和动作决定，而不是标签类型。</div>
+      <table>
+        <thead><tr><th>推荐标签</th><th>用途</th><th>典型属性</th></tr></thead>
+        <tbody>
+          <tr><td><code>&lt;screen&gt;</code></td><td>界面根节点</td><td><code>id</code>、<code>style</code>、<code>src</code>（整屏背景图）、<code>role</code></td></tr>
+          <tr><td><code>&lt;panel&gt;</code></td><td>面板 / 容器，支持背景纹理、九宫格、裁剪</td><td><code>src</code>、<code>nine-slice</code>、<code>style</code>、子元素</td></tr>
+          <tr><td><code>&lt;box&gt;</code></td><td>纯布局占位 / 间隔（spacer、背景色块）</td><td><code>style</code>（如 <code>flex-grow: 1</code>）</td></tr>
+          <tr><td><code>&lt;text&gt;</code></td><td>文本节点</td><td><code>style</code>（字号/颜色/对齐…）、<code>text</code> 或标签内容、<code>role</code></td></tr>
+          <tr><td><code>&lt;image&gt;</code></td><td>图片节点（角色、图标、背景图等）</td><td><code>src</code>、<code>style</code>（宽高/绝对定位）、<code>pointer-events</code></td></tr>
+          <tr><td><code>&lt;button&gt;</code></td><td>可点击按钮（本质是带 <code>on-click</code> 和状态纹理的容器）</td><td><code>src</code>、<code>hover-src</code>、<code>pressed-src</code>、<code>nine-slice</code>、<code>on-click</code></td></tr>
+          <tr><td>任意自定义名</td><td>如 <code>&lt;slot&gt;</code>、<code>&lt;item&gt;</code>，仅作语义分组</td><td>与 panel / box 相同</td></tr>
+        </tbody>
+      </table>
+      <p>没有内置的 <code>&lt;progress-bar&gt;</code>、<code>&lt;scroll-view&gt;</code> 或 <code>&lt;list&gt;</code> 控件类；它们由基础节点组合出来（见下一节“常用控件写法”）。</p>
+    </section>
+
+    <section id="attributes">
+      <h2>7. XML 属性总表</h2>
+      <table>
+        <thead><tr><th>属性</th><th>类型 / 取值</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>字符串，文档内唯一</td><td>节点标识；业务 API 通过 id 操作节点。省略自动生成 <code>__auto_N</code>。</td></tr>
+          <tr><td><code>style</code></td><td>CSS 风格声明串</td><td><code>width: 220px; flex-direction: row; color: #fff</code>；属性清单见第 8 节。</td></tr>
+          <tr><td>样式属性直接写成同名属性</td><td>见第 8 节属性名</td><td>例如 <code>width="50%"</code>、<code>flex-grow="1"</code>、<code>color="#fff"</code>；与 <code>style</code> 重复时直接属性优先。</td></tr>
+          <tr><td><code>font</code></td><td><code>1</code>–<code>12</code></td><td>预定义字号级别：6px 一档，第 N 级 = N×6px（1=6px … 12=72px）；等价于设置 <code>font-size</code>。</td></tr>
+          <tr><td><code>role</code></td><td>字符串</td><td>主题角色键；在 <code>createUI({ theme })</code> 中按角色合并样式 / 纹理默认值。</td></tr>
+          <tr><td><code>text</code></td><td>字符串</td><td>设置节点文字；任何标签可用。</td></tr>
+          <tr><td><code>src</code>（别名 <code>texture</code>）</td><td>资源引用字符串</td><td>默认纹理 / 图片。相对 XML 文件位置解析；绝对路径（<code>/...</code>）或完整 URL 原样使用。</td></tr>
+          <tr><td><code>nine-slice</code></td><td>数字，或 2 / 4 个数字（空格或逗号分隔）</td><td>四边切分边距（纹理像素 / 逻辑像素）。1 个值四边相同；2 个值 <code>[vertical, horizontal]</code>；4 个值 <code>top right bottom left</code>。仅配合 <code>src</code> 使用。</td></tr>
+          <tr><td><code>hover-src</code></td><td>资源引用</td><td>鼠标 hover 状态的替换纹理。</td></tr>
+          <tr><td><code>pressed-src</code></td><td>资源引用</td><td>按下状态（pointerdown）的替换纹理。</td></tr>
+          <tr><td><code>selected-src</code></td><td>资源引用</td><td>选中状态（<code>selected="true"</code> 或 <code>ndui.setSelected</code>）的替换纹理。</td></tr>
+          <tr><td><code>disabled-src</code></td><td>资源引用</td><td>禁用状态（<code>disabled="true"</code> 或 <code>ndui.setDisabled</code>）的替换纹理。</td></tr>
+          <tr><td><code>on-click</code></td><td>动作名</td><td>点击回调，上报给 <code>glue.onCallback</code>。参考事件阶段发生在 target / bubble；被禁用或指针捕获拖拽时不触发 click。</td></tr>
+          <tr><td><code>on-tap</code></td><td>动作名</td><td>等价于 <code>on-click</code>（如果同时写两个，后解析到的生效，建议只用 <code>on-click</code>）。</td></tr>
+          <tr><td><code>on-pointer-down</code></td><td>动作名</td><td>pointerdown 动作回调。</td></tr>
+          <tr><td><code>on-pointer-move</code></td><td>动作名</td><td>pointermove 动作回调（配合指针捕获用于拖拽）。</td></tr>
+          <tr><td><code>on-pointer-up</code></td><td>动作名</td><td>pointerup 动作回调。</td></tr>
+          <tr><td><code>on-pointer-cancel</code></td><td>动作名</td><td>pointercancel 动作回调。</td></tr>
+          <tr><td><code>on-pointer-enter</code> / <code>on-pointer-leave</code></td><td>动作名</td><td>hover 进入 / 离开动作；触屏默认不产生悬停。</td></tr>
+          <tr><td><code>visible</code></td><td><code>true|false|1|0|yes|no</code></td><td>默认 true；<code>false</code> 时节点及子树不参与布局、渲染与命中。</td></tr>
+          <tr><td><code>disabled</code></td><td>布尔</td><td>默认 false；禁用状态下点击被抑制，状态解析为 <code>disabled</code>。</td></tr>
+          <tr><td><code>selected</code></td><td>布尔</td><td>默认 false；初始选中态，可被 <code>setSelected(id, bool)</code> 修改。</td></tr>
+          <tr><td><code>pointer-events</code></td><td><code>auto</code>（默认）|<code>none</code></td><td><code>none</code> 时节点本身不参与命中检测，但其子节点仍可被命中。</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn"><strong>未在 XML 中暴露的 UINode 字段：</strong>程序化 <code>UINode</code> 支持的 <code>uv</code>、<code>states</code> 里的样式覆盖（不仅是纹理）、节点级 <code>onClick</code> 函数等没有 XML 语法。XML 里状态只支持 <code>*-src</code> 纹理替换；需要状态样式覆盖时在 Example 里调用 <code>ndui.setStates(id, …)</code>。也<strong>没有</strong> <code>bind-text</code> / 数据绑定语法，所有动态更新通过回调里调用 NDUI API 完成。</div>
+    </section>
+
+    <section id="patterns">
+      <h2>8. 常用控件写法</h2>
+      <div class="grid2">
+        <div class="card">
+          <h4>进度条（血条 / 蓝条 / 任务进度）</h4>
+          <pre><code>&lt;panel
+  id="hp-bar" src="assets/bar-frame.png" nine-slice="6"
+  style="height: 20px; padding: 3px; overflow: hidden; flex-direction: row"
+&gt;
+  &lt;image id="hp-fill" src="assets/bar-fill-red.png"
+         style="width: 78%; height: 100%" /&gt;
+&lt;/panel&gt;</code></pre>
+          <p>更新：<code>ndui.setStyle('hp-fill', { width: '96%' })</code> 或带补间 <code>ndui.tween('hp-fill', { width: '96%' }, { duration: 200 })</code>。填充宽度百分比相对内容区；<code>overflow: hidden</code> 保证超出裁剪。</p>
+        </div>
+        <div class="card">
+          <h4>三态按钮</h4>
+          <pre><code>&lt;button
+  id="start-btn"
+  src="assets/menu-btn-primary.png"
+  hover-src="assets/menu-btn-primary-hover.png"
+  pressed-src="assets/menu-btn-primary-pressed.png"
+  nine-slice="18"
+  style="height: 52px; padding: 0px 18px;
+         flex-direction: row; align-items: center;
+         justify-content: center; gap: 8px"
+  on-click="startGame"
+&gt;
+  &lt;text role="title" style="font-size: 16px; font-weight: 800"&gt;开始游戏&lt;/text&gt;
+&lt;/button&gt;</code></pre>
+        </div>
+        <div class="card">
+          <h4>选中槽位（selected-src）</h4>
+          <pre><code>&lt;button
+  id="slot-1"
+  src="assets/slot.png"
+  selected-src="assets/slot-selected.png"
+  nine-slice="12"
+  selected="true"
+  style="width: 52px; height: 52px;
+         align-items: center; justify-content: center;
+         position: relative"
+  on-click="useSlot"
+&gt;
+  &lt;image src="assets/icon-potion.png"
+         style="width: 32px; height: 32px" /&gt;
+  &lt;text id="slot-1-count"
+        style="position: absolute; right: 4px; bottom: 1px;
+               font-size: 10px; font-weight: 800; color: #fff"&gt;3&lt;/text&gt;
+&lt;/button&gt;</code></pre>
+        </div>
+        <div class="card">
+          <h4>裁剪滚动容器（任务列表）</h4>
+          <pre><code>&lt;panel id="quest-viewport"
+  style="height: 132px; overflow: hidden; position: relative"&gt;
+  &lt;panel id="quest-list-inner"
+    style="position: absolute; left: 0; right: 0; top: 0;
+           flex-direction: column; gap: 4px"&gt;
+    &lt;text id="quest-0" style="font-size: 12px; color: #4a3420"
+          on-click="selectQuest"&gt;1. Slay the Ancient Treant&lt;/text&gt;
+    &lt;!-- ... --&gt;
+  &lt;/panel&gt;
+&lt;/panel&gt;</code></pre>
+          <p>滚动由 Example 改 <code>top</code> 偏移实现：<code>ndui.setStyle('quest-list-inner', { top: -offset })</code>；<code>overflow: hidden</code> 同时裁剪显示与命中检测。</p>
+        </div>
+        <div class="card">
+          <h4>技能冷却遮罩</h4>
+          <pre><code>&lt;button id="skill-fire" ... on-click="castSkill"&gt;
+  &lt;image src="assets/icon-fire.png"
+         style="width: 34px; height: 34px" /&gt;
+  &lt;panel id="skill-fire-cd" visible="false"
+    style="position: absolute; left: 0; right: 0;
+           top: 0; bottom: 0;
+           background-color: rgba(4, 8, 18, 0.68);
+           align-items: center; justify-content: center"&gt;
+    &lt;text id="skill-fire-cd-text"
+          style="font-size: 15px; font-weight: 800; color: #fff"&gt;0.0&lt;/text&gt;
+  &lt;/panel&gt;
+&lt;/button&gt;</code></pre>
+          <p><code>visible="false"</code> 初始隐藏；Example 用 <code>setVisible</code> 开关，<code>setText</code> 更新倒计时。</p>
+        </div>
+        <div class="card">
+          <h4>全屏背景 + 绝对定位元素</h4>
+          <pre><code>&lt;screen id="root" src="assets/bg-home.png"
+        style="flex-direction: column; padding: 18px; gap: 12px"&gt;
+  &lt;panel id="scene" style="flex-grow: 1; position: relative"&gt;
+    &lt;image id="hero" src="assets/hero-token.png"
+      pointer-events="none"
+      style="position: absolute; left: 10%; bottom: 5%;
+             width: 190px; height: 238px" /&gt;
+  &lt;/panel&gt;
+&lt;/screen&gt;</code></pre>
+          <p>根节点 <code>src</code> 会铺满整屏；百分比绝对定位相对父节点 border-box 计算。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="style-syntax">
+      <h2>9. style 写法与单位</h2>
+      <h3>两种写法</h3>
+      <pre><code>&lt;!-- 1) style 属性：分号分隔的声明 --&gt;
+&lt;panel style="width: 320px; height: 50%; padding: 8px 14px; flex-direction: row; gap: 10px" /&gt;
+
+&lt;!-- 2) 直接写属性（同名 style 属性） --&gt;
+&lt;panel width="320px" height="50%" padding="8px 14px" flex-direction="row" gap="10px" /&gt;</code></pre>
+      <ul>
+        <li>两种可混用；同一属性同时出现时<strong>直接属性覆盖 style 里的同名属性</strong>。</li>
+        <li>未知 style 属性、非法枚举值、非法数字会直接抛错（解析阶段 fail fast）。</li>
+        <li>属性名可使用 kebab-case（推荐，如 <code>flex-direction</code>）或 camelCase（如 <code>flexDirection</code>）。</li>
+      </ul>
+      <h3>取值类型</h3>
+      <table>
+        <thead><tr><th>类型</th><th>写法</th><th>例子</th></tr></thead>
+        <tbody>
+          <tr><td>尺寸（Dimension）</td><td>数字、<code>Npx</code>、<code>N%</code>、<code>auto</code></td><td><code>width="200px"</code>、<code>height="50%"</code>、<code>width="auto"</code>、<code>width="200"</code></td></tr>
+          <tr><td>数字（Number）</td><td>数字或 <code>Npx</code>（不支持 %）</td><td><code>opacity="0.8"</code>、<code>gap="10px"</code>、<code>flex-grow="1"</code>、<code>font-size="14px"</code></td></tr>
+          <tr><td>四边（Edges）</td><td>1–4 个数字（可带 px），空白分隔</td><td><code>padding="12"</code>、<code>padding="8px 14px"</code>、<code>margin="4px 8px 4px 8px"</code></td></tr>
+          <tr><td>颜色（Color）</td><td>见下方颜色格式</td><td><code>#38bdf8</code>、<code>#ffffff80</code>、<code>rgba(4, 8, 18, 0.68)</code>、<code>red</code></td></tr>
+          <tr><td>枚举（Enum）</td><td>固定字符串</td><td><code>flex-direction="row"</code>、<code>justify-content="space-between"</code></td></tr>
+          <tr><td>字体粗细（fontWeight）</td><td>数字 100–900，或 <code>normal</code> / <code>bold</code></td><td><code>font-weight="800"</code>、<code>font-weight="bold"</code></td></tr>
+          <tr><td>字体级别（font）</td><td><code>1</code>–<code>6</code></td><td><code>font="3"</code> / <code>style="font: 3"</code> → 14px；非法级别报错 <code>Invalid font level</code></td></tr>
+          <tr><td>布尔</td><td><code>true|false|1|0|yes|no</code>（大小写不敏感）</td><td><code>visible="false"</code>、<code>selected="true"</code></td></tr>
+        </tbody>
+      </table>
+      <h3>四边简写规则</h3>
+      <ul>
+        <li><code>1</code> 个值：四边相同 <code>padding="10"</code> → top/right/bottom/left = 10</li>
+        <li><code>2</code> 个值：<code>[vertical, horizontal]</code> → <code>padding="8px 14px"</code> 上下 8、左右 14</li>
+        <li><code>3</code> 个值：<code>[top, horizontal, bottom]</code> → 自动展开为 4 个值</li>
+        <li><code>4</code> 个值：<code>[top, right, bottom, left]</code></li>
+        <li>不支持 <code>padding-top</code> 这类四边单独属性；统一用 <code>padding</code> / <code>margin</code> 简写。数值允许为负（例如负 <code>top</code> 做滚动偏移）。</li>
+      </ul>
+      <h3>颜色格式</h3>
+      <ul>
+        <li>Hex：<code>#rgb</code>、<code>#rgba</code>、<code>#rrggbb</code>、<code>#rrggbbaa</code></li>
+        <li>函数：<code>rgb(r,g,b)</code>、<code>rgba(r,g,b,a)</code>（数字或百分比通道）</li>
+        <li>基础命名色：<code>transparent</code>、<code>black</code>、<code>white</code>、<code>red</code>、<code>green</code>、<code>blue</code>、<code>yellow</code>、<code>cyan</code>、<code>magenta</code>、<code>gray</code>、<code>grey</code>、<code>orange</code>、<code>purple</code></li>
+        <li>不支持的命名色/格式会在渲染解析颜色时抛错；建议统一使用 hex / rgba。</li>
+      </ul>
+    </section>
+
+    <section id="style-layout">
+      <h2>10. 支持的布局 Style 属性</h2>
+      <table>
+        <thead><tr><th>属性</th><th>取值</th><th>默认值</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>display</code></td><td><code>flex</code> | <code>block</code> | <code>grid</code> | <code>none</code></td><td><code>flex</code></td><td><code>none</code> 节点不参与布局；<code>grid</code> 在纯 JS Provider 中会抛错（当前 XML 子集也没有 grid 模板属性），见第 14 节。</td></tr>
+          <tr><td><code>position</code></td><td><code>relative</code> | <code>absolute</code></td><td><code>relative</code></td><td><code>absolute</code> 脱离 flex/块流，按父节点 border-box 用 <code>top/right/bottom/left</code> 定位。</td></tr>
+          <tr><td><code>flex-direction</code></td><td><code>row</code> | <code>column</code> | <code>row-reverse</code> | <code>column-reverse</code></td><td><code>row</code></td><td>主轴方向。</td></tr>
+          <tr><td><code>flex-wrap</code></td><td><code>nowrap</code> | <code>wrap</code> | <code>wrap-reverse</code></td><td><code>nowrap</code></td><td>换行与交叉轴行序。</td></tr>
+          <tr><td><code>justify-content</code></td><td><code>flex-start</code> | <code>flex-end</code> | <code>center</code> | <code>space-between</code> | <code>space-around</code> | <code>space-evenly</code></td><td><code>flex-start</code></td><td>主轴对齐。</td></tr>
+          <tr><td><code>align-items</code></td><td><code>flex-start</code> | <code>flex-end</code> | <code>center</code> | <code>stretch</code></td><td><code>stretch</code></td><td>交叉轴对齐（单行 / 每行内）。</td></tr>
+          <tr><td><code>align-self</code></td><td><code>auto</code> | <code>flex-start</code> | <code>flex-end</code> | <code>center</code> | <code>stretch</code></td><td><code>auto</code></td><td>覆盖父级 <code>align-items</code>。</td></tr>
+          <tr><td><code>align-content</code></td><td><code>flex-start</code> | <code>flex-end</code> | <code>center</code> | <code>stretch</code> | <code>space-between</code> | <code>space-around</code> | <code>space-evenly</code></td><td><code>flex-start</code></td><td>多行交叉轴分布。</td></tr>
+          <tr><td><code>flex-grow</code></td><td>数字</td><td><code>0</code></td><td>剩余空间放大权重。</td></tr>
+          <tr><td><code>flex-shrink</code></td><td>数字</td><td><code>1</code></td><td>空间不足时的收缩权重。</td></tr>
+          <tr><td><code>flex-basis</code></td><td>尺寸 / <code>auto</code></td><td><code>auto</code></td><td>主轴初始尺寸；<code>auto</code> 回退到主轴 width/height/内容尺寸。</td></tr>
+          <tr><td><code>width</code> / <code>height</code></td><td>尺寸</td><td><code>auto</code></td><td>border-box 尺寸（含 padding）。</td></tr>
+          <tr><td><code>min-width</code> / <code>min-height</code> / <code>max-width</code> / <code>max-height</code></td><td>尺寸</td><td>无</td><td>参与 flex 分配与 clamp；支持百分比（相对父内容区）。</td></tr>
+          <tr><td><code>padding</code></td><td>四边</td><td><code>0</code></td><td>内容区内边距；百分比不支持。</td></tr>
+          <tr><td><code>margin</code></td><td>四边</td><td><code>0</code></td><td>外边距（含主轴/交叉轴）；不支持 <code>auto</code> 居中。</td></tr>
+          <tr><td><code>gap</code> / <code>row-gap</code> / <code>column-gap</code></td><td>数字</td><td><code>0</code></td><td>flex 子项间距；<code>gap</code> 同时设置行列。</td></tr>
+          <tr><td><code>top</code> / <code>right</code> / <code>bottom</code> / <code>left</code></td><td>尺寸</td><td><code>auto</code></td><td>绝对定位边距；同时给 <code>left+right</code>（或 <code>top+bottom</code>）且未指定宽高时可拉伸。</td></tr>
+          <tr><td><code>z-index</code></td><td>数字</td><td><code>0</code></td><td>同父级兄弟节点的绘制顺序（升序）与命中顺序（反向），相同值保持文档顺序。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="style-visual">
+      <h2>11. 支持的视觉与文本 Style 属性</h2>
+      <table>
+        <thead><tr><th>属性</th><th>取值</th><th>默认值</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>overflow</code></td><td><code>visible</code> | <code>hidden</code></td><td><code>visible</code></td><td><code>hidden</code> 时对子节点推入裁剪区域；渲染与命中检测共用同一裁剪栈。</td></tr>
+          <tr><td><code>opacity</code></td><td>0–1 数字</td><td><code>1</code></td><td>与父节点相乘传给子树（颜色 alpha × 继承 opacity）。</td></tr>
+          <tr><td><code>background-color</code> / <code>background</code></td><td>颜色</td><td>无</td><td>纯色背景 quad（文本/纹理之前绘制）。</td></tr>
+          <tr><td><code>color</code></td><td>颜色</td><td><code>#ffffff</code></td><td>文本颜色。</td></tr>
+          <tr><td><code>font-family</code></td><td>字符串</td><td>Canvas 默认 <code>system-ui, -apple-system, "Segoe UI", Roboto, sans-serif</code></td><td>传给 CanvasTextMeasurer / 栅格化字体串。</td></tr>
+          <tr><td><code>font-size</code></td><td>数字（px）</td><td><code>14</code></td><td>字号；精确像素用 <code>font-size</code>，需要统一档位时用上级的 <code>font</code>（1–12 级）。</td></tr>
+          <tr><td><code>font</code></td><td><code>1</code>–<code>12</code></td><td>无</td><td>预定义字号档位：6px 一档，第 N 级 = N×6px（1=6px、2=12px、3=18px … 12=72px）；解析为 <code>fontSize</code>。导出常量 <code>FONT_SIZES</code>（<code>@ndui/core</code>）。</td></tr>
+          <tr><td><code>font-weight</code></td><td>数字或 <code>normal</code>/<code>bold</code></td><td><code>400</code></td><td>字重。</td></tr>
+          <tr><td><code>line-height</code></td><td>数字（倍数）</td><td><code>1.35</code></td><td>行高 = fontSize × line-height，不是像素值。</td></tr>
+          <tr><td><code>text-align</code></td><td><code>left</code> | <code>center</code> | <code>right</code></td><td><code>left</code></td><td>文字在节点内容矩形内的水平对齐。</td></tr>
+          <tr><td><code>vertical-align</code></td><td><code>top</code> | <code>middle</code> | <code>bottom</code></td><td><code>top</code></td><td>文字在节点内容矩形内的垂直对齐。</td></tr>
+        </tbody>
+      </table>
+      <p class="pill-row"><span class="pill">文本绘制区域 = 节点矩形去掉 padding</span><span class="pill">backgroundColor 在纹理/文字之前绘制</span><span class="pill">纹理与文字可同时存在</span></p>
+    </section>
+
+    <section id="style-states">
+      <h2>12. 状态、主题与角色</h2>
+      <h3>节点状态</h3>
+      <ul>
+        <li><code>normal</code>、<code>selected</code>、<code>hover</code>、<code>pressed</code>、<code>disabled</code>。</li>
+        <li>解析状态时按层叠顺序应用覆盖：<code>normal → selected → hover → pressed → disabled</code>（disabled 优先级最高）。</li>
+        <li>hover 会应用到命中节点及其所有祖先（所以鼠标移到按钮里的图标上，按钮也进入 hover）。pressed 同理应用到按下路径上的祖先。</li>
+        <li>可见状态属性（XML 中）：<code>hover-src</code>、<code>pressed-src</code>、<code>selected-src</code>、<code>disabled-src</code>。没有对应 <code>*-src</code> 时不改变纹理。</li>
+        <li>状态也可以包含样式覆盖（程序化 <code>UINode.states</code> / <code>ndui.setStates</code>），但 XML 不提供状态样式的写法。</li>
+      </ul>
+      <h3>role 与 theme</h3>
+      <pre><code>const THEMES = {
+  dusk: {
+    title: { color: '#f4f1ff' },
+    accent: { color: '#7dd3fc' },
+    muted: { color: '#9aa7c7' }
+  },
+  blood: {
+    title: { color: '#fff1e6' },
+    accent: { color: '#fb923c' },
+    muted: { color: '#d6a992' }
+  }
+};
+
+const ndui = createUI({ glue, layout, theme: THEMES.dusk, width, height });
+ndui.setTheme(THEMES.blood);</code></pre>
+      <ul>
+        <li>XML 节点写 <code>role="accent"</code>；主题合并顺序：<code>theme[role]</code> → 节点 <code>style</code> / <code>src</code> → 状态覆盖。</li>
+        <li>theme 条目是 <code>AppearanceOverride</code>：可以覆盖任意 Style 字段，也可以设置 <code>texture</code> / <code>nineSlice</code>（通常在 JS 里传入已解析的纹理句柄，或在程序化场景中使用）。</li>
+        <li>主题修改会自动标脏重绘；不需要重新 <code>load</code> XML。</li>
+      </ul>
+    </section>
+
+    <section id="style-unsupported">
+      <h2>13. 不支持 / 不在 XML 子集内的写法</h2>
+      <div class="callout no">以下内容<strong>不支持</strong>，写进 XML 会报错或被忽略（不要按完整 CSS/HTML 预期使用）：</div>
+      <table>
+        <thead><tr><th>类别</th><th>不支持的内容</th><th>替代方案</th></tr></thead>
+        <tbody>
+          <tr><td>CSS 选择器 / 样式表</td><td><code>&lt;style&gt;</code> 块、class 选择器、<code>#id</code> 选择器、<code>:</code> 伪类、继承 / 级联</td><td>只有 <code>style</code> 属性 + 直接属性 + <code>role</code>/<code>theme</code>；需要共享样式用主题。</td></tr>
+          <tr><td>HTML 标签语义</td><td><code>div</code> / <code>span</code> / <code>a</code> / <code>input</code> / <code>table</code> 等浏览器内置行为；DOM 事件属性</td><td>任意标签均为通用节点；交互靠 <code>on-*</code> 动作。</td></tr>
+          <tr><td>数据绑定</td><td><code>bind-text</code>、<code>{{ }}</code>、模板循环 <code>v-for</code>/<code>wx:for</code></td><td>在 Example 回调里调用 <code>ndui.setText / setStyle / setVisible …</code>。</td></tr>
+          <tr><td>样式属性</td><td><code>border</code>、<code>border-radius</code>、<code>box-shadow</code>、<code>filter</code>、<code>transform</code> / <code>scale</code> / <code>rotate</code>、<code>letter-spacing</code>、<code>white-space</code>、<code>text-overflow</code>、<code>cursor</code>、<code>transition</code>、<code>animation</code></td><td>圆角/边框/装饰用九宫格 PNG 或 SVG 素材；CSS 过渡/动画不支持，补间动效用 <code>ndui.tween</code>（见第 23 节）。</td></tr>
+          <tr><td>长写四边属性</td><td><code>padding-top</code>、<code>margin-left</code> 等单独属性</td><td>使用 <code>padding: ...</code> / <code>margin: ...</code> 简写。</td></tr>
+          <tr><td>单位 / 函数</td><td><code>em</code>、<code>rem</code>、<code>vh</code>、<code>vw</code>、<code>calc(...)</code>、百分比 padding/margin/gap/字号</td><td>使用 px 数值；百分比仅支持尺寸类属性（width/height/min/max/flex-basis 与 top/right/bottom/left）。</td></tr>
+          <tr><td>Float / Grid / 定位</td><td><code>float</code>、<code>clear</code>、<code>grid-template-*</code>、<code>gap</code> 用于 grid、<code>position: fixed/sticky</code>、<code>margin: auto</code></td><td>Grid 目前不能用（见第 14 节）；绝对/相对定位 + flex 布局。</td></tr>
+          <tr><td>背景与图片</td><td><code>background-image: url(...)</code>、渐变、多重背景</td><td>节点 <code>src</code> 贴图 / 九宫格；背景色只支持纯色。</td></tr>
+          <tr><td>滚动 / 列表</td><td><code>overflow: scroll/auto</code>、原生滚动惯性、虚拟列表</td><td><code>overflow: hidden</code> + Example 改内部 <code>top</code>（示例任务列表）。</td></tr>
+          <tr><td>文本</td><td>富文本 / HTML 片段、图文混排、省略号、自定义字距</td><td>单一样式纯文本，Canvas 栅格化。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="layout-rules">
+      <h2>14. 布局规则</h2>
+      <h3>全局约定</h3>
+      <ul>
+        <li><strong>盒模型：全库 border-box</strong>，<code>width</code> / <code>height</code> 包含 padding。</li>
+        <li>坐标：UI 逻辑像素，左上原点；枚举绝对矩形，可 JSON 序列化。</li>
+        <li>默认值：<code>display:flex</code>、<code>flex-direction:row</code>、<code>align-items:stretch</code>、<code>justify-content:flex-start</code>、<code>align-content:flex-start</code>、<code>flex-shrink:1</code>、<code>flex-grow:0</code>、<code>overflow:visible</code>、<code>opacity:1</code>。</li>
+        <li>根节点：纯 JS Provider 下，未写 <code>width/height</code> 时铺满视口尺寸（示例的 <code>&lt;screen&gt;</code> 都是整屏）。</li>
+        <li>百分比：宽高/min/max/flex-basis 相对父内容区；<code>top/right/bottom/left</code> 相对父 border-box。</li>
+        <li>绝对定位子节点不参与 flex 流；不写 <code>position:relative</code> 的父节点在布局中也作为子节点的包含块（NDUI 用直接父节点计算）。</li>
+        <li><code>display:block</code>：子节点纵向堆叠，宽度默认拉伸到内容区宽度；不支持 margin 折叠。</li>
+      </ul>
+      <h3>flex-js（默认纯 JS Provider）</h3>
+      <ul>
+        <li>支持方向/反转、换行、justify/align/align-content、gap、grow/shrink/basis、min/max clamp、百分比、绝对定位、文本换行。</li>
+        <li>flex 分配按 CSS 思路：flex base size 参与，grow/shrink 分配后命中 min/max 的项冻结并重算剩余空间。</li>
+        <li><code>display:grid</code> 抛错：<code>display:grid requires @ndui/layout-taffy</code>（当前 XML 样式也没有 grid 轨道属性，等于尚未开放 Grid）。</li>
+        <li>零依赖、无 WASM，可直接跑在 Node / 小游戏。</li>
+      </ul>
+      <h3>使用 TaffyJS（可选）</h3>
+      <pre><code>import * as taffy from '@taffyjs/wasm'; // 或 @taffyjs/node / 小游戏手工加载的运行时对象
+import { createTaffyLayoutProvider } from '@ndui/layout-taffy';
+
+const layout = createTaffyLayoutProvider(taffy);
+const ndui = createUI({ glue, layout, width, height });</code></pre>
+      <ul>
+        <li>适配器把 NDUI 的 Style 映射到 TaffyJS StyleInput（BorderBox、flex 属性、gap、size/minSize/maxSize、inset、百分比），并把结果累加为绝对矩形。</li>
+        <li>调用 <code>tree.disableRounding()</code> 保持浮点坐标与 JS Provider 一致；布局快照测试里有 parity 用例。</li>
+        <li>文本叶节点通过 <code>setMeasure</code> 注入 <code>TextMeasurer</code>。</li>
+        <li>无 WASM 环境继续使用 <code>@ndui/layout-flex</code>，无需任何 WASM 配置。</li>
+      </ul>
+    </section>
+
+    <section id="text">
+      <h2>15. 文本与测量</h2>
+      <ul>
+        <li>核心只通过 <code>TextMeasurer</code> 获取文字尺寸：<code>measure(text, style, maxWidth?) → { width, height, lines? }</code>。</li>
+        <li>字号可用 12 级预定义档位：XML 写 <code>font="1".."12"</code>（或 <code>style="font: 3"</code>），6px 一档、第 N 级 = N×6px（6px–72px），对应 <code>FONT_SIZES = { 1:6, 2:12, 3:18, …, 12:72 }</code>；也可继续用 <code>font-size: 14px</code> 指定精确像素。</li>
+        <li>默认 <code>CanvasTextMeasurer</code>（`@ndui/text-canvas`）用 Canvas 2D <code>measureText</code>，默认 <code>fontSize 14</code>、<code>line-height 1.35</code>、系统字体；支持注入 <code>createCanvas</code>（小游戏）或 <code>measureContext</code>。</li>
+        <li>文本叶节点（无子节点且带 <code>text</code>）：自动高度；父容器拉伸或显式 <code>width</code> 时按内容宽度换行并增高。固定高度不会重新撑高（需要自适应高度请不要强行固定 height）。</li>
+        <li>文字支持 <code>\n</code> 显式换行（XML 里可写 <code>text="line1&#10;line2"</code> 或在 JS 里设文本）。</li>
+        <li>文本绘制：Canvas 2D 栅格化为白字纹理（scale 2），后端用节点/命令的 <code>color</code> 与 <code>opacity</code> 作为顶点色混合；文本纹理按文本/字号/字重/行高/maxWidth 缓存。</li>
+        <li>节点同时有 <code>text</code> 与子元素时：文字仍然会被绘制在节点内容区，但不会参与布局测量；建议用专门的 <code>&lt;text&gt;</code> 叶子节点。</li>
+      </ul>
+    </section>
+
+    <section id="textures">
+      <h2>16. 纹理、九宫格与资源</h2>
+      <h3>资源引用与加载</h3>
+      <ul>
+        <li>XML 里 <code>src="assets/xxx.png"</code> 相对 XML 文件位置解析为 URL（如 XML 在 <code>/home.xml</code> → <code>/assets/xxx.png</code>）；<code>https://...</code>、<code>data:</code>、以 <code>/</code> 开头的路径原样使用。</li>
+        <li><code>NDUI.load()</code> 收集整棵树（含 <code>hover-src</code> 等状态纹理）用到的资源，按 URL 去重后调用 <code>glue.loadTexture(url)</code>；H5 胶水层用 <code>new Image()</code> 加载并调用当前 <code>RenderBackend.createTexture(image)</code> 得到 <code>TextureHandle</code>。</li>
+        <li>纹理句柄对核心不透明：核心不持有 GL texture，不解析图片；换后端只换 <code>createTexture</code>。</li>
+        <li>引擎支持浏览器可加载的图片格式（PNG/JPEG/WebP 等）；SVG 源素材在示例里由 <code>npm run assets</code> 转成 PNG 使用。</li>
+      </ul>
+      <h3>九宫格</h3>
+      <pre><code>&lt;!-- 四边同宽 16px --&gt;
+&lt;panel src="assets/hud-panel.png" nine-slice="16" ... /&gt;
+
+&lt;!-- 四边不同：上 8 / 右 12 / 下 8 / 左 12 --&gt;
+&lt;panel src="assets/panel.png" nine-slice="8 12" ... /&gt;
+&lt;panel src="assets/panel.png" nine-slice="8 12 8 12" ... /&gt;</code></pre>
+      <ul>
+        <li>边距单位按<strong>纹理像素 / 逻辑像素</strong>理解（示例素材均为 1x 尺寸，如 64×64 面板切 16px）。</li>
+        <li>后端用单 Quad 片元着色器做 UV 映射（ClayGL 与 WebGL 后端实现相同）：四角不拉伸，四边单向拉伸，中间双向拉伸。</li>
+        <li>目标尺寸应大于等于四边边距之和，否则边角会被挤压，建议按钮高度/宽度 ≥ border×2 + 少量内容空间。</li>
+        <li>状态纹理（<code>hover-src</code> 等）与基础纹理共用同一个 <code>nine-slice</code> 边距。</li>
+        <li>不带 <code>nine-slice</code> 的节点按普通纹理 quad 拉伸到节点尺寸（图标/背景图常用做法）。</li>
+      </ul>
+      <h3>示例素材流水线</h3>
+      <pre><code>examples/shared/svg/*.svg --(npm run assets / rsvg-convert)--> examples/shared/public/assets/*.png
+                                                                    │
+                   XML 里 src="assets/xxx.png" / hover-src="..." ───┘
+                   Vite publicDir = examples/shared/public（dev 与 build 都暴露 /assets/*）</code></pre>
+    </section>
+
+    <section id="clipping">
+      <h2>17. 裁剪、层级与命中</h2>
+      <ul>
+        <li><code>overflow: hidden</code> 的节点会对其<strong>子节点</strong>推送裁剪矩形（不影响自身背景/纹理绘制）。裁剪栈按父子求交。</li>
+        <li>渲染和命中共用同一裁剪逻辑：点击被裁剪掉的部分不会命中子节点。</li>
+        <li>命中测试从绘制顺序的最顶层向下递归：父节点的子节点先于父节点检测，同父兄弟按 <code>zIndex</code> 升序绘制、反向命中；相同 zIndex 保持 XML 顺序。</li>
+        <li><code>pointer-events="none"</code> 只跳过该节点自身，子节点仍可命中；<code>visible="false"</code> / <code>display: none</code> 整棵子树不参与布局、绘制和命中。</li>
+        <li>布局后的绝对矩形可通过 <code>ndui.getRect(id)</code> 读取；点击空白/未命中任何节点时事件不消费。</li>
+      </ul>
+    </section>
+
+    <section id="events">
+      <h2>18. 事件与回调</h2>
+      <p>XML 中只写动作名：<code>on-click="castSkill"</code>；动作逻辑在 Example 里通过 <code>glue.onCallback</code> 注册：</p>
+      <pre><code>glue.onCallback(({ action, event }) => {
+  switch (action) {
+    case 'castSkill':
+      const id = event.currentTarget.id;   // 绑定动作的节点 id
+      ndui.setText('toast', `施放 ${id}`);
+      break;
+    case 'useSlot':
+      useSlot(event.currentTarget.id);
+      break;
+  }
+});</code></pre>
+      <ul>
+        <li>事件阶段：capture → target → bubble。XML 动作绑定在 <code>target</code> / <code>bubble</code> 阶段触发；子节点命中时点击会先在子节点目标阶段、再向上冒泡到带动作的父按钮。</li>
+        <li><strong>click 触发条件</strong>：pointerdown 与 pointerup 都命中同一节点或存在祖先/后代关系，且按下路径没有 <code>disabled</code> 节点，且没有被 pointer capture 的拖拽消费。</li>
+        <li>重复状态：pointerdown 设置按下路径 pressed，pointerup/cancel 清除；hover 进入/离开自动切换。</li>
+      </ul>
+      <h3>回调消息的 event 字段</h3>
+      <table>
+        <thead><tr><th>字段</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>type</code></td><td>事件类型：<code>click</code> / <code>pointerdown</code> / <code>pointermove</code> / <code>pointerup</code> / <code>pointercancel</code> / <code>pointerenter</code> / <code>pointerleave</code></td></tr>
+          <tr><td><code>target</code></td><td>最深层命中节点（UINode）</td></tr>
+          <tr><td><code>currentTarget</code></td><td>绑定该动作的节点（UINode，动作回调里取 id 用它）</td></tr>
+          <tr><td><code>x</code> / <code>y</code></td><td>UI 逻辑坐标</td></tr>
+          <tr><td><code>pointerId</code> / <code>button</code> / <code>timeStamp</code></td><td>指针标识、鼠标键、时间戳</td></tr>
+          <tr><td><code>phase</code> / <code>defaultPrevented</code></td><td>派发阶段（target / bubble）与是否 preventDefault</td></tr>
+          <tr><td><code>stopPropagation()</code> / <code>preventDefault()</code></td><td>事件控制方法；动作回调拿到的 event 是派发瞬间快照，可安全存下来</td></tr>
+        </tbody>
+      </table>
+      <p>程序化 UINode 还支持节点上的 <code>onClick</code> / <code>onPointerDown</code> 等函数与 <code>capture</code> 捕获处理器（<code>createRawUI</code> / 直接构造对象时用），XML 只提供动作名这一种方式。</p>
+    </section>
+
+    <section id="pointer">
+      <h2>19. 指针捕获与拖拽</h2>
+      <p>摇杆示例：XML 在摇杆节点绑定 <code>on-pointer-down</code> / <code>move</code> / <code>up</code> / <code>cancel</code> 动作，Example 在回调里调用核心 API：</p>
+      <pre><code>// XML
+&lt;panel id="joystick" src="assets/joystick-base.png"
+  style="width: 120px; height: 120px; position: relative"
+  on-pointer-down="joystickDown"
+  on-pointer-move="joystickMove"
+  on-pointer-up="joystickUp"
+  on-pointer-cancel="joystickCancel"&gt;
+  &lt;image id="joystick-thumb" src="assets/joystick-thumb.png"
+         pointer-events="none"
+         style="position: absolute; left: 30px; top: 30px; width: 60px; height: 60px" /&gt;
+&lt;/panel&gt;
+
+// Example 回调
+function joystickDown(event) {
+  state.joystick = { pointerId: event.pointerId, cx: ..., cy: ... };
+  ndui.setPointerCapture(event.pointerId, 'joystick');
+}
+function joystickMove(event) {
+  // 即使指针移出摇杆区域，事件仍路由到 'joystick'（pointer capture）
+  ndui.setStyle('joystick-thumb', { left: 30 + dx, top: 30 + dy });
+}
+function joystickUp(event) {
+  ndui.releasePointerCapture(event.pointerId);
+  ndui.setStyle('joystick-thumb', { left: 30, top: 30 });
+}</code></pre>
+      <ul>
+        <li><code>ndui.setPointerCapture(pointerId, nodeId)</code>：此后该 pointerId 的 move/up/cancel 都先派发到捕获节点，再正常冒泡；捕获期间的 pointerup 不会合成 click。</li>
+        <li><code>ndui.releasePointerCapture(pointerId)</code>：解除捕获（up/cancel 会自动清理指针按下状态）。</li>
+        <li>输入后端负责把平台坐标归一化为 UI 逻辑坐标：H5 用 <code>getBoundingClientRect</code> 映射，小游戏用触摸事件映射。</li>
+      </ul>
+    </section>
+
+    <section id="layout-provider">
+      <h2>20. 布局 Provider：flex-js 与 TaffyJS</h2>
+      <table>
+        <thead><tr><th></th><th><code>@ndui/layout-flex</code>（默认）</th><th><code>@ndui/layout-taffy</code>（可选）</th></tr></thead>
+        <tbody>
+          <tr><td>运行时依赖</td><td>无（纯 JS）</td><td>需要 TaffyJS 兼容运行时对象</td></tr>
+          <tr><td>使用方式</td><td><code>createFlexLayoutProvider()</code></td><td><code>createTaffyLayoutProvider(runtime)</code></td></tr>
+          <tr><td>Flexbox</td><td>支持（方向、换行、对齐、grow/shrink、min/max、gaps、百分比、绝对定位）</td><td>由 Taffy 实现（同左 + Taffy 自身特性）</td></tr>
+          <tr><td>Block</td><td>支持</td><td>支持（Display.Block）</td></tr>
+          <tr><td>Grid</td><td>不支持（抛错提示改用 Taffy）</td><td>Taffy 支持，但当前 XML/Style 子集尚未暴露 grid 轨道属性</td></tr>
+          <tr><td>WASM</td><td>不需要</td><td>由调用方决定加载方式（<code>@taffyjs/wasm</code> / <code>@taffyjs/node</code> / 小游戏 <code>WXWebAssembly</code>）</td></tr>
+          <tr><td>文本测量</td><td>调用注入的 <code>TextMeasurer</code></td><td>通过 <code>setMeasure</code> 回调调用注入的 <code>TextMeasurer</code></td></tr>
+        </tbody>
+      </table>
+      <p>两者输出都是 <code>{ rects: Record&lt;id, {x,y,width,height}&gt; }</code> 绝对矩形，测试里有一致性（parity）用例与 JSON 快照。切换 Provider 只影响布局计算，XML 与渲染/输入不变。</p>
+    </section>
+
+    <section id="glue">
+      <h2>21. 胶水层与渲染后端</h2>
+      <pre><code>import { createH5ClayGLGlue } from '@ndui/glue/claygl';
+import { createH5WebGLGlue } from '@ndui/glue/webgl';
+import { createH5Glue } from '@ndui/glue';               // renderer: 'claygl' | 'webgl'
+import { createMinigameGlue } from '@ndui/glue/minigame';</code></pre>
+      <table>
+        <thead><tr><th>工厂</th><th>平台 / 后端</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>createH5ClayGLGlue(options)</code></td><td>H5 + ClayGL</td><td>只打包 ClayGL 渲染后端；使用包内 ClayGL 源码。</td></tr>
+          <tr><td><code>createH5WebGLGlue(options)</code></td><td>H5 + 原生 WebGL</td><td>不引入 ClayGL 代码。</td></tr>
+          <tr><td><code>createH5Glue(options)</code></td><td>H5 通用（会包含两个后端）</td><td>运行时按 <code>renderer</code> 选择；拆分构建时推荐用上面的子路径工厂。</td></tr>
+          <tr><td><code>createMinigameGlue(options)</code></td><td>小游戏 + WebGL</td><td>接收 <code>platform</code>（wx/tt）、<code>createCanvas</code>、屏幕尺寸、dpr、可选 <code>loadImage</code>。</td></tr>
+        </tbody>
+      </table>
+      <h3>GlueLayer 接口</h3>
+      <table>
+        <thead><tr><th>成员</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>backend</code> / <code>textMeasurer</code></td><td>当前渲染后端与文本测量器（传给 NDUI 使用）</td></tr>
+          <tr><td><code>loadTexture(url)</code></td><td>加载图片并调用 <code>backend.createTexture</code>，返回 <code>TextureHandle</code>（按 URL 缓存）</td></tr>
+          <tr><td><code>onPointer(cb)</code></td><td>订阅归一化指针事件；NDUI 自动订阅用于命中/事件分发</td></tr>
+          <tr><td><code>setViewport(viewport)</code></td><td>同步视口给后端与输入坐标映射</td></tr>
+          <tr><td><code>onCallback(handler)</code> / <code>reportCallback(msg)</code></td><td>业务回调注册与上报（NDUI 把 XML 动作通过 reportCallback 发出）</td></tr>
+          <tr><td><code>destroy()</code></td><td>销毁输入监听、纹理缓存与后端资源</td></tr>
+        </tbody>
+      </table>
+      <p>H5 选项：<code>{ canvas, clearColor?, dpr?, antialias?, autoClear? }</code>。也可直接实现 <code>PlatformGlue</code> 接口接入其他平台。</p>
+    </section>
+
+    <section id="claygl">
+      <h2>22. ClayGL 与外部业务层</h2>
+      <ul>
+        <li>ClayGL 完整源码内置在 <code>packages/render-claygl/vendor/source/src/</code>（221 个文件，版本标记 1.3.0，BSD-2-Clause，Copyright Yi Shen，上游 <a href="https://github.com/pissang/claygl">github.com/pissang/claygl</a>），随包发布，无需外部安装。</li>
+        <li><code>claygl-backend.ts</code> 直接从源码 import <code>Renderer / Shader / Mesh / Material / Geometry / Texture2D</code>，构建 stats 能看到 ClayGL 内部每个源码模块的占比。</li>
+        <li>NDUI 自己的 2D UI shader（quad / 九宫格 / 文本）在 <code>claygl-backend.ts</code> 内联，与 ClayGL 内置 shader 独立。</li>
+        <li>当前 <code>@ndui/render-claygl</code> 的公开导出只有 backend 类；业务层若要在外部直接使用 ClayGL（Scene / Camera / StandardMaterial / loader.GLTF），需要通过后续子路径导出（如 <code>@ndui/render-claygl/claygl</code>）暴露，当前可直接从包内 <code>vendor/source/src/</code> 引用源码（需自行处理同 canvas 下 <code>Renderer</code> 实例共享与渲染顺序）。</li>
+        <li>GLTF：<code>vendor/source/src/loader/GLTF.js</code> 已在包内但尚未被 UI 适配器引用；当前这份 ClayGL 快照的 <code>shader/builtin.js</code> 只注册了 <code>clay.basic</code>（standard/lambert 等模板被注释），直接启用 GLTF 前建议同步上游最新源码/补注册标准 shader。</li>
+      </ul>
+    </section>
+
+    <section id="api">
+      <h2>23. NDUI API 参考</h2>
+      <h3>createUI(config)</h3>
+      <pre><code>interface NDUIConfig {
+  glue: PlatformGlue;
+  layout: LayoutProvider;
+  theme?: Theme;
+  textMeasurer?: TextMeasurer;  // 默认使用 glue.textMeasurer 或内置度量
+  width?: number;
+  height?: number;
+  dpr?: number;
+  readText?: (location: string) =&gt; Promise&lt;string&gt;;  // 无 fetch 环境注入 XML 文本读取
+}</code></pre>
+      <table>
+        <thead><tr><th>方法</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>await load(location, { readText? })</code></td><td>读取/解析 XML、解析纹理引用、生成 UINode 树并计算布局；返回 <code>{ root, textures }</code>。可重复调用切换界面。</td></tr>
+          <tr><td><code>render({ force?, time? })</code></td><td>如存在脏标记则按需布局并渲染；返回是否发生绘制。</td></tr>
+          <tr><td><code>resize(width, height, dpr?)</code></td><td>更新视口并同步胶水层 / 布局。</td></tr>
+          <tr><td><code>layout()</code></td><td>手动触发布局计算。</td></tr>
+          <tr><td><code>getTexture(refOrUrl)</code></td><td>获取 load 解析出的纹理句柄（按 XML 中的引用或解析后 URL）。</td></tr>
+          <tr><td><code>getNode(id)</code> / <code>getRect(id)</code> / <code>getState(id)</code> / <code>getResolvedStyle(id)</code></td><td>读取节点、布局矩形、状态、合并主题/状态后的样式与纹理。</td></tr>
+          <tr><td><code>setText(id, text)</code></td><td>更新文字（会重新布局）。</td></tr>
+          <tr><td><code>setStyle(id, patch)</code></td><td>合并样式补丁；只改颜色/透明度/zIndex 时避免重新布局，其余属性标脏布局。</td></tr>
+          <tr><td><code>setStates(id, states)</code> / <code>setRole(id, role?)</code></td><td>替换状态覆盖 / 设置主题角色。</td></tr>
+          <tr><td><code>setTexture(id, texture, nineSlice?)</code></td><td>替换纹理（仅重绘）。</td></tr>
+          <tr><td><code>setVisible(id, visible)</code> / <code>setDisabled(id, disabled)</code> / <code>setSelected(id, selected)</code></td><td>切换显隐 / 禁用 / 选中状态。</td></tr>
+          <tr><td><code>setTheme(theme)</code></td><td>切换主题并重绘。</td></tr>
+          <tr><td><code>tween(id, props, options?)</code></td><td>样式属性补间动画，返回 <code>Tween</code>（可 <code>stop()</code>，有 <code>finished</code>）；详见下方“补间动画”。</td></tr>
+          <tr><td><code>stopTweens(id?)</code></td><td>停止指定节点或全部补间。</td></tr>
+          <tr><td><code>setPointerCapture(pointerId, nodeId)</code> / <code>releasePointerCapture(pointerId)</code></td><td>指针捕获（拖拽）。</td></tr>
+          <tr><td><code>invalidate()</code> / <code>invalidateRender()</code></td><td>手动标脏布局 / 仅渲染。</td></tr>
+          <tr><td><code>hitTest(x, y)</code></td><td>返回该逻辑坐标最顶层命中的 UINode 或 null。</td></tr>
+          <tr><td><code>destroy()</code></td><td>取消输入订阅、清理当前 UI 与纹理映射（胶水层由创建方 destroy）。</td></tr>
+        </tbody>
+      </table>
+      <h3>补间动画（tween）</h3>
+      <pre><code>ndui.tween('boss-fill', { width: '52%' }, { duration: 240, easing: 'quadOut' });
+ndui.tween('toast', { opacity: 1 }, { from: { opacity: 0 }, duration: 180, delay: 40 });
+ndui.tween('hp-bar', { backgroundColor: '#ff4d4d' }, { from: { backgroundColor: '#ffffff' }, duration: 120 });
+ndui.stopTweens('toast');   // 停止单个节点；不传参数停止全部</code></pre>
+      <ul>
+        <li><strong>驱动方式</strong>：<code>render({ time })</code> 自动推进补间，<code>time</code> 为毫秒时间戳（不传则用 <code>Date.now()</code>）；同一帧只调用一次 <code>render</code>。补间内部通过 <code>setStyle</code> 更新节点，自动标脏重绘/重排。</li>
+        <li><strong>可补间属性</strong>：<code>opacity</code>、<code>width</code>/<code>height</code>/<code>minWidth</code>/<code>minHeight</code>/<code>maxWidth</code>/<code>maxHeight</code>（数值或百分比）、<code>top</code>/<code>right</code>/<code>bottom</code>/<code>left</code>（数值或百分比）、<code>gap</code>/<code>rowGap</code>/<code>columnGap</code>、<code>flexGrow</code>、<code>backgroundColor</code>、<code>color</code>（颜色字符串或 RGBA 数组）。</li>
+        <li><strong>选项</strong>：<code>duration</code>（毫秒，默认 300）、<code>delay</code>、<code>easing</code>（<code>linear / quadIn / quadOut / quadInOut / cubicIn / cubicOut / cubicInOut / backOut / bounceOut / elasticOut</code> 或自定义 <code>(t) =&gt; number</code>，默认 <code>quadOut</code>）、<code>repeat</code>（额外循环次数）、<code>yoyo</code>、<code>loop</code>、<code>from</code>（起点样式补丁）、<code>onUpdate(progress)</code>、<code>onComplete()</code>。</li>
+        <li><strong>起点</strong>：默认读取节点当前解析样式（含主题/状态）；当前值不可补间（例如 <code>width: auto</code>、无背景色）时抛错，可传 <code>options.from</code> 指定起点。</li>
+        <li><strong>冲突规则</strong>：同一节点上重叠属性的旧补间会被新补间替换；不同属性可并行。百分比只能和百分比之间补间，不允许百分比与像素混用。<code>load()</code> / <code>destroy()</code> 会清空全部补间。</li>
+      </ul>
+      <h3>UINode 程序化字段（低层 createRawUI 也可直接用）</h3>
+      <ul>
+        <li><code>id</code>、<code>role</code>、<code>style</code>、<code>states</code>、<code>texture</code>、<code>nineSlice</code>、<code>uv</code>、<code>text</code>、<code>children</code>、<code>visible</code>、<code>disabled</code>、<code>selected</code>、<code>pointerEvents</code>、<code>actions</code></li>
+        <li>事件函数：<code>onClick / onTap / onPointerDown / onPointerMove / onPointerUp / onPointerCancel / onPointerEnter / onPointerLeave</code>，以及 <code>capture?: EventHandlers</code>（捕获阶段处理器）</li>
+        <li>接口契约：<code>LayoutProvider</code>、<code>RenderBackend</code>（beginFrame/endFrame/drawQuad/drawNineSlice/drawText/pushClip/popClip/createTexture/destroyTexture/setViewport/flush）、<code>InputBackend</code>、<code>TextMeasurer</code>、<code>PlatformGlue</code></li>
+        <li>低层 <code>createRawUI({ root, layout, textMeasurer?, theme?, width?, height?, hover?, onAction? })</code> 仍可直接用 JS 对象构造树（测试、动态场景）</li>
+      </ul>
+    </section>
+
+    <section id="examples">
+      <h2>24. 示例项目与命令</h2>
+      <h3>H5 游戏示例（Moonlit Ruins）</h3>
+      <ul>
+        <li><code>examples/h5-claygl/</code>、<code>examples/h5-webgl/</code>：入口只创建对应胶水层并启动业务层。</li>
+        <li><code>examples/shared/demo.ts</code>：业务层状态机与回调（主页 / 关卡选择 / 战斗 / 结算 / 失败 / 商店 / 排行榜 / 游戏圈）。</li>
+        <li><code>examples/shared/public/*.xml</code>：各界面 XML（<code>home.xml</code>、<code>levels.xml</code>、<code>hud.xml</code>、<code>leaderboard.xml</code>、<code>shop.xml</code>、<code>victory.xml</code>、<code>defeat.xml</code>、<code>community.xml</code>）。</li>
+        <li><code>examples/shared/svg/</code> → <code>examples/shared/public/assets/</code>：74 张 SVG 源素材与生成的 PNG。</li>
+        <li><code>examples/weapp/</code>、<code>examples/douyin/</code>、<code>examples/minigame-demo.js</code>、<code>examples/shared/minigame.xml</code>：小游戏入口示例（源码，需按平台打包）。</li>
+      </ul>
+      <h3>命令</h3>
+      <pre><code>npm run build            # 编译全部 @ndui/* 包（tsc → ESM + d.ts）
+npm test                 # build + core 边界检查 + 包体报告 + node:test（34+ 用例）
+npm run dev              # 启动 Vite dev server（H5 示例）
+npm run build:examples   # 构建两个 H5 示例到 dist-examples/
+npm run build:claygl     # 只构建 ClayGL 示例到 dist-claygl/ + 生成 dist-claygl/stats.html
+npm run preview:claygl   # 预览 ClayGL 构建（4173）
+npm run assets           # SVG → PNG（examples/shared/svg → examples/shared/public/assets）
+npm run check            # core 平台 API 边界检查 + 各包 gzip 预算报告
+npm run publish:packages # 构建并按依赖顺序发布全部 @ndui/* 包（-- --dry-run 预演）</code></pre>
+      <p><code>dist-claygl/stats.html</code> 是 rollup-plugin-visualizer 生成的交互式 treemap，按包拆分 chunk（<code>ndui-core</code>、<code>ndui-markup</code>、<code>ndui-layout-flex</code>、<code>ndui-glue</code>、<code>ndui-input-dom</code>、<code>ndui-text-canvas</code>、<code>ndui-render-claygl</code>、<code>claygl</code>、<code>app-business</code>），可切换 Rendered / Gzip / Brotli。</p>
+    </section>
+
+    <section id="limits">
+      <h2>25. 已知限制与 FAQ / 常见坑</h2>
+      <ul>
+        <li><strong>没有 CSS 级联 / 类选择器</strong>：共享样式用 <code>role</code> + <code>theme</code>；状态在 XML 中只能换纹理。</li>
+        <li><strong>没有动画时间线 / 关键帧系统</strong>：内置 <code>ndui.tween</code> 支持对单个样式属性做缓动补间（含 delay/repeat/yoyo/loop），复杂分镜式时间线仍由业务层用补间或逐帧改属性组合实现；示例的冷却数字、摇杆、滚动由业务层每帧/回调直接改节点。</li>
+        <li><strong>Grid 不可用</strong>：JS Provider 遇到 <code>display:grid</code> 报错；Taffy 适配器能映射 Grid 但当前 Style/XML 没有 grid 模板字段。</li>
+        <li><strong>XML 解析报错怎么查</strong>：
+          <ul>
+            <li><code>Unknown style property "xxx"</code> → 用了不支持的 style 属性（如 <code>padding-top</code>、<code>letter-spacing</code>）。</li>
+            <li><code>Invalid value ... for "flexDirection"</code> → 枚举拼写错误。</li>
+            <li><code>Duplicate element id</code> → 同一 XML 里 id 冲突。</li>
+            <li><code>requires an "id" attribute</code> 已不会出现（id 可省略自动生成）。</li>
+            <li>XML 行/列错误 → 标签闭合、属性引号、自闭合写法。</li>
+          </ul>
+        </li>
+        <li><strong>九宫格显示异常</strong>：检查目标宽高是否 ≥ 四边 border 之和；检查纹理是 1x 素材尺寸、<code>nine-slice</code> 数值与 SVG/PNG 尺寸匹配。</li>
+        <li><strong>文字换行不生效</strong>：确认文字是叶子节点、宽度被拉伸或显式设置、没有强行固定 height。</li>
+        <li><strong>点击不触发</strong>：检查节点/祖先是否 <code>disabled</code>；是否被 <code>overflow:hidden</code> 裁剪；是否被上层节点遮挡（zIndex/后序兄弟）；是否 <code>pointer-events="none"</code>；动作名是否与 <code>glue.onCallback</code> 的 case 一致。</li>
+        <li><strong>修改 XML 后不刷新</strong>：<code>load</code> 只在调用时重新读取；示例中切换界面才会重新 load，同界面修改请调 <code>ndui.invalidate()</code> 或重新 load。</li>
+        <li><strong>小游戏</strong>：使用 <code>createMinigameGlue</code> + <code>createUI</code> + <code>readText</code> 传入打包好的 XML；<code>CanvasTextMeasurer/Rasterizer</code> 需要注入平台 <code>createCanvas</code>。目前小游戏示例只有源码与输入适配器单测，未在真机验证。</li>
+        <li><strong>渲染后端共用</strong>：ClayGL 后端内部持有 <code>Renderer</code>；业务层要同时渲染 3D ClayGL 场景时，需要共享 <code>backend.renderer</code> 或使用独立 canvas，并协调清除/视口/绘制顺序。</li>
+      </ul>
+    </section>
+
+    <section id="license">
+      <h2>26. 许可证与第三方声明</h2>
+      <ul>
+        <li>NDUI 代码：MIT，见仓库根 <code>LICENSE</code>。</li>
+        <li>ClayGL 源码：BSD 2-Clause，Copyright (c) 2014, Yi Shen，上游 <a href="https://github.com/pissang/claygl">https://github.com/pissang/claygl</a>。源码位置 <code>packages/render-claygl/vendor/source/src/</code>；许可证 <code>vendor/source/LICENSE</code>；第三方声明与修改说明 <code>vendor/NOTICE.md</code>；仓库汇总 <code>THIRD_PARTY_LICENSES.md</code>。</li>
+        <li>对外发布构建产物（如 <code>dist-claygl/</code>）时请一并附带 <code>THIRD_PARTY_LICENSES.md</code>。</li>
+      </ul>
+    </section>
+
+    <div class="footer">NDUI User Guide · v0.1 · 与源码同步生成，示例与源码位置：<code>docs/user-guide.html</code></div>
+  </main>
+</div>
+<script>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+    var map = new Map();
+    links.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (el) map.set(el, a);
+    });
+    var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+    function update() {
+      var current = null;
+      var y = window.scrollY + 120;
+      sections.forEach(function (s) {
+        if (s.offsetTop <= y) current = s;
+      });
+      links.forEach(function (a) { a.classList.remove('active'); });
+      if (current && map.get(current)) map.get(current).classList.add('active');
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  })();
+</script>
+</body>
+</html>

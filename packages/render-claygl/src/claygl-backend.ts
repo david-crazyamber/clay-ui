@@ -1,4 +1,9 @@
-import { Geometry, Material, Mesh, Renderer, Shader, Texture2D } from '../vendor/claygl.js';
+import Renderer from '../vendor/source/src/Renderer.js';
+import Shader from '../vendor/source/src/Shader.js';
+import Mesh from '../vendor/source/src/Mesh.js';
+import Material from '../vendor/source/src/Material.js';
+import Geometry from '../vendor/source/src/Geometry.js';
+import Texture2D from '../vendor/source/src/Texture2D.js';
 import {
   CanvasTextMeasurer,
   CanvasTextRasterizer,

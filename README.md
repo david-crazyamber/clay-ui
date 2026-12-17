@@ -8,6 +8,8 @@
 - **胶水层只做平台适配**：`@ndui/glue` 提供渲染、输入消息归一化、纹理创建与回调上报；不解析 XML、不做布局、不含业务逻辑。
 - **渲染后端可替换**：`@ndui/render-webgl` 与 `@ndui/render-claygl` 消费同一套绘制命令。
 
+开发者使用指南（XML 语法/属性/样式/API/示例，单文件 HTML，可直接分发）：[`docs/user-guide.html`](docs/user-guide.html)。
+
 架构图见 `docs/architecture.svg`（预览 `docs/architecture.png`），PRD 见 `docs/prd.md`，计划见 `docs/plan.md`。
 
 ## 架构与职责
@@ -65,6 +67,7 @@ npm test
 XML 约定：
 - 任意标签映射为 `UINode`；`id` 可省略（解析器自动生成唯一 id），需要业务操作的节点写 `id`；`<text>` 使用标签内容或 `text` 属性作为文字。
 - `style` 支持 CSS 风格声明（`flex-direction`、`padding`、`width: 50%`、`background-color: rgba(...)`）；样式属性也可写成同名属性（如 `flex-grow="1"`）。
+- 字号预定义 12 级：`font="1"`..`"12"`（或 `style="font: 3"`）按 6px 一档，对应 6 / 12 / 18 / … / 72 px（第 N 级 = N×6px）；精确像素仍可用 `font-size: 14px`。
 - 纹理：`src="..."`（相对 XML 位置解析为图片 URL）、`hover-src` / `pressed-src` / `selected-src` / `disabled-src`；`nine-slice="16"` 或 `"top right bottom left"`。
 - 动作：`on-click="actionName"`、`on-pointer-down` / `move` / `up` / `cancel` 等；点击/指针回调由胶水层上报给 Example。
 - 节点状态：`visible`、`disabled`、`selected`、`pointer-events="none"`。
@@ -72,13 +75,13 @@ XML 约定：
 ### Example 使用方式（H5）
 
 ```ts
-import { createNDUI } from '@ndui/core';
+import { createUI } from '@ndui/core';
 import { createFlexLayoutProvider } from '@ndui/layout-flex';
 import { createH5Glue } from '@ndui/glue';
 
 const canvas = document.querySelector('#stage') as HTMLCanvasElement;
 const glue = createH5Glue({ canvas, renderer: 'webgl', clearColor: '#070d1b' });
-const ndui = createNDUI({
+const ndui = createUI({
   glue,
   layout: createFlexLayoutProvider(),
   width: window.innerWidth,
@@ -91,7 +94,7 @@ glue.onCallback(({ action, event }) => {
   if (action === 'castSkill') {
     const skillId = event.currentTarget.id;
     ndui.setText('toast', `Cast ${skillId}!`);
-    ndui.setStyle('boss-fill', { width: '52%' });
+    ndui.tween('boss-fill', { width: '52%' }, { duration: 240, easing: 'quadOut' });
     ndui.setVisible(`${skillId}-cd`, true);
   }
 });
@@ -103,6 +106,20 @@ requestAnimationFrame(function frame(time) {
 });
 ```
 
+### 字体级别与补间动画
+
+- 字体级别：`FONT_SIZES = { 1: 6, 2: 12, 3: 18, …, 12: 72 }`（`@ndui/core` / `@ndui/markup` 导出，6px 一档共 12 级）。XML 写 `<text font="3">` 或 `style="font: 3"`；非法级别直接报错。
+- 补间：`ndui.tween(id, props, options)` 对样式属性做补间，`render({ time })` 自动推进（`time` 为毫秒时间戳，默认 `Date.now()`），`ndui.stopTweens(id?)` 可停止指定节点或全部。
+  - 可补间属性：`opacity`、`width`/`height`/`minWidth`/`minHeight`/`maxWidth`/`maxHeight`、`top`/`right`/`bottom`/`left`（数值或百分比）、`gap`/`rowGap`/`columnGap`、`flexGrow`、`backgroundColor`、`color`。
+  - 选项：`duration`（默认 300ms）、`delay`、`easing`（`linear / quadIn / quadOut / quadInOut / cubicIn / cubicOut / cubicInOut / backOut / bounceOut / elasticOut` 或自定义函数，默认 `quadOut`）、`repeat`、`yoyo`、`loop`、`from`、`onUpdate`、`onComplete`。
+  - 同一节点上重叠属性的旧补间会被新补间替换；`load()` / `destroy()` 会清空补间。
+
+```ts
+ndui.tween('boss-fill', { width: '52%' }, { duration: 240, easing: 'quadOut' });
+ndui.tween('toast', { opacity: 1 }, { from: { opacity: 0 }, duration: 180, delay: 40 });
+ndui.tween('skill-fire', { backgroundColor: '#ffffff' }, { from: { backgroundColor: '#000000' }, duration: 120 });
+```
+
 ### 可选：使用 TaffyJS（WASM / Node）
 
 ```ts
@@ -110,7 +127,7 @@ import * as taffy from '@taffyjs/wasm';
 import { createTaffyLayoutProvider } from '@ndui/layout-taffy';
 
 const layout = createTaffyLayoutProvider(taffy);
-// 传给 createNDUI({ layout, ... }) 或低层 createUI({ layout, ... })
+// 传给 createUI({ layout, ... }) 或低层 createRawUI({ layout, ... })
 ```
 
 ## 示例
@@ -133,8 +150,8 @@ npm run build:examples
   - `defeat.xml` — 失败结算（Boss 剩余生命、造成伤害、重试）
   - `community.xml` — 游戏圈（动态、话题、发布入口）
 - `examples/shared/demo.ts` — 业务层（多界面状态机、战斗/关卡/商店业务、回调、界面更新，不含界面结构与 GL 调用）
-- `examples/shared/public/assets/` — 由 `assets/svg/*.svg` 经 `npm run assets`（`rsvg-convert`）生成的游戏风格 PNG（7 张场景背景、九宫格面板/菜单按钮/卡片、血条、关卡圆点、头像、角色与 Boss 立绘、技能/物品/功能图标、小地图、摇杆，共 74 张）
-- `examples/weapp/`、`examples/douyin/` — 小游戏入口源码（使用 `createMinigameGlue` + `createNDUI` + XML）
+- `examples/shared/public/assets/` — 由 `examples/shared/svg/*.svg` 经 `npm run assets`（`rsvg-convert`）生成的游戏风格 PNG（7 张场景背景、九宫格面板/菜单按钮/卡片、血条、关卡圆点、头像、角色与 Boss 立绘、技能/物品/功能图标、小地图、摇杆，共 74 张）
+- `examples/weapp/`、`examples/douyin/` — 小游戏入口源码（使用 `createMinigameGlue` + `createUI` + XML）
 
 H5 示例流程：主页 → 关卡选择（解锁/选择/开始）→ 战斗 HUD（技能冷却、快捷物品栏、任务追踪、主题切换、摇杆移动英雄、护盾格挡与 Boss 周期攻击）→ 通关结算（下一关）或失败结算（再试一次 / 关卡列表 / 主页）→ 商店购买、排行榜、游戏圈。
 
@@ -165,6 +182,7 @@ npm run check            # core 平台 API 边界检查 + 包体 gzip 报告
 npm run build:examples   # 构建两个 H5 示例到 dist-examples/
 npm run build:claygl     # 仅构建 ClayGL 示例到 dist-claygl/，并生成 dist-claygl/stats.html 包体分析
 npm run preview:claygl   # 预览 ClayGL 构建（默认 4173 端口）
+npm run publish:packages # 构建并按依赖顺序发布全部 @ndui/* 包（可加 -- --dry-run 预演）
 ```
 
 ClayGL 专用构建会按包拆分 chunk（`ndui-core`、`ndui-markup`、`ndui-layout-flex`、`ndui-glue`、`ndui-input-dom`、`ndui-text-canvas`、`ndui-render-claygl`、`claygl-vendor`、`app-business`），不包含 WebGL 渲染后端；`rollup-plugin-visualizer` 生成交互式 treemap（支持 gzip / brotli 切换）。
@@ -177,7 +195,7 @@ ClayGL 专用构建会按包拆分 chunk（`ndui-core`、`ndui-markup`、`ndui-l
 - 纹理句柄不透明：XML 里的 `src` 由 `NDUI.load` 相对 XML 位置解析后调用 `glue.loadTexture(url)` → `RenderBackend.createTexture(source)`，核心只持有 `TextureHandle`。
 - 状态叠加顺序：主题 → 节点样式 → `normal` → `selected` → `hover` → `pressed` → `disabled`。
 - 九宫格 `nineSlice` 边距为纹理像素 / 逻辑像素（1x 素材）。
-- 低层 `createUI({ root, layout, ... })` 仍可用于直接构造 `UINode` 的场景；XML 驱动推荐使用 `createNDUI`。
+- 低层 `createRawUI({ root, layout, ... })` 仍可用于直接构造 `UINode` 的场景；XML 驱动推荐使用 `createUI`。
 
 ## 已知范围（v0.1）
 
@@ -188,4 +206,4 @@ ClayGL 专用构建会按包拆分 chunk（`ndui-core`、`ndui-markup`、`ndui-l
 
 ## 许可证
 
-MIT（ClayGL vendor 子集为 BSD-2-Clause，见 `THIRD_PARTY_LICENSES.md`）。
+NDUI 代码为 MIT；`@ndui/render-claygl` 内含的 ClayGL 源码为 BSD-2-Clause（Copyright (c) 2014, Yi Shen，https://github.com/pissang/claygl ），完整许可证与修改说明见 `THIRD_PARTY_LICENSES.md`、`packages/render-claygl/vendor/source/LICENSE` 和 `packages/render-claygl/vendor/NOTICE.md`。

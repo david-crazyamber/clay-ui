@@ -105,16 +105,16 @@ interface InputBackend {
 
 1. 打包 `@ndui/markup`、`@ndui/core`、`@ndui/layout-flex`、`@ndui/glue`、`@ndui/render-webgl`、`@ndui/input-minigame`、`@ndui/text-canvas` 到小游戏代码。
 2. 胶水层用 `createMinigameGlue({ platform, createCanvas: () => wx.createCanvas(), screenWidth, screenHeight, dpr })` 创建（内部组合 `WebGLRenderBackend` + `CanvasTextRasterizer(createCanvas)` + `createMinigameInputBackend`）。
-3. Example 里实例化 `createNDUI({ glue, layout: createFlexLayoutProvider(), width, height, dpr })`，通过 `glue.onCallback` 注册业务回调。
+3. Example 里实例化 `createUI({ glue, layout: createFlexLayoutProvider(), width, height, dpr })`，通过 `glue.onCallback` 注册业务回调。
 4. 调 `await ndui.load(xmlLocation, { readText })`：`readText` 用于无 `fetch` 平台返回打包好的 XML 文本（只提供文本数据，解析/布局由 NDUI 完成）。
 5. 帧循环调用 `ndui.render({ time })`；渲染动作经胶水层落到 WebGL/ClayGL 后端。
-6. 可选：如需 Taffy + WASM，按上文加载运行时并在 `createNDUI` 里替换 `layout`；否则保持 JS Provider。
+6. 可选：如需 Taffy + WASM，按上文加载运行时并在 `createUI` 里替换 `layout`；否则保持 JS Provider。
 
 示例源码：`examples/minigame-demo.js`、`examples/shared/minigame.xml`、`examples/weapp/game.js`、`examples/douyin/game.js`。
 
 ## 6. 素材与 XML 流水线
 
-1. 在 `assets/svg/` 编辑 / 新增 SVG（文件名即导出 PNG 名）。
+1. 在 `examples/shared/svg/` 编辑 / 新增 SVG（文件名即导出 PNG 名）。
 2. 运行 `npm run assets`（需要系统安装 `rsvg-convert`，来自 librsvg）。
 3. 生成到 `examples/shared/public/assets/*.png`，Vite `publicDir` 将其暴露为 `/assets/*.png`（构建时复制到输出根目录）。
 4. 界面数据在 `examples/shared/public/*.xml`（home / levels / hud / leaderboard / shop / victory / defeat / community）：XML 里的 `src="assets/..."` 相对 XML 位置解析，由 `NDUI.load` 调用胶水层 `loadTexture(url)` → `RenderBackend.createTexture` 得到纹理句柄。Example 只需传 `/home.xml` 等位置。
