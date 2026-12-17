@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.3" r="0.8"><stop offset="0" stop-color="#2f5a58"/><stop offset="1" stop-color="#0a1620"/></radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#bg)"/>
+  <path d="M14 54 Q18 38 32 35 Q46 38 50 54 Q42 59 32 59 Q22 59 14 54 Z" fill="#143a38"/>
+  <path d="M18 34 Q16 16 32 12 Q48 16 46 34 Q42 44 32 46 Q22 44 18 34 Z" fill="#1f4a48" stroke="#5eead4" stroke-opacity="0.4" stroke-width="1.2"/>
+  <path d="M23 31 Q26 28 30 31 Q26 34 23 31 Z" fill="#99f6e4"/>
+  <path d="M34 31 Q37 28 41 31 Q37 34 34 31 Z" fill="#99f6e4"/>
+  <path d="M21 41 Q32 49 43 41 L41 48 Q32 54 23 48 Z" fill="#0d2b2a"/>
+  <circle cx="32" cy="32" r="30" fill="none" stroke="#f3d08a" stroke-width="3"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <defs>
+    <radialGradient id="dish" cx="0.5" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#121a30"/>
+      <stop offset="1" stop-color="#070b16"/>
+    </radialGradient>
+  </defs>
+  <circle cx="40" cy="40" r="37" fill="#0b1022" stroke="#9c7a45" stroke-width="3.5"/>
+  <circle cx="40" cy="40" r="31" fill="url(#dish)" stroke="#2c3a5e" stroke-width="2"/>
+  <circle cx="40" cy="40" r="36" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+  <g fill="#9c7a45">
+    <circle cx="40" cy="7" r="1.8"/>
+    <circle cx="40" cy="73" r="1.8"/>
+    <circle cx="7" cy="40" r="1.8"/>
+    <circle cx="73" cy="40" r="1.8"/>
+  </g>
+</svg>

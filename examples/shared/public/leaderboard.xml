@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="lb-root" src="assets/bg-rank.png" style="flex-direction: column; padding: 16px; gap: 12px">
+  <panel id="lb-top" style="flex-direction: row; align-items: center; gap: 12px">
+
+      <button
+        id="back-btn"
+        src="assets/hud-button.png"
+        hover-src="assets/hud-button-hover.png"
+        pressed-src="assets/hud-button-pressed.png"
+        nine-slice="12"
+        style="width: 40px; height: 40px; align-items: center; justify-content: center"
+        on-click="backHome"
+      >
+        <image src="assets/icon-arrow-left.png" style="width: 20px; height: 20px" />
+      </button>
+    <panel style="flex-direction: column; gap: 1px">
+      <text role="title" style="font-size: 26px; font-weight: 800">排行榜</text>
+      <text role="accent" style="font-size: 12px; font-weight: 700">S12 · 月影遗迹赛季</text>
+    </panel>
+    <box style="flex-grow: 1" />
+
+    <panel src="assets/hud-panel.png" nine-slice="16" style="flex-direction: row; align-items: center; gap: 14px; padding: 8px 14px">
+      <panel style="flex-direction: row; align-items: center; gap: 5px">
+        <image src="assets/icon-coin.png" style="width: 20px; height: 20px" />
+        <text id="lb-coins" role="gold" style="font-size: 14px; font-weight: 800">1,280</text>
+      </panel>
+      <panel style="flex-direction: row; align-items: center; gap: 5px">
+        <image src="assets/icon-gem.png" style="width: 20px; height: 20px" />
+        <text id="lb-gems" role="accent" style="font-size: 14px; font-weight: 800">42</text>
+      </panel>
+    </panel>
+  </panel>
+
+  <panel id="lb-body" style="flex-grow: 1; flex-basis: 0; min-height: 0; flex-direction: row; gap: 14px">
+    <panel id="lb-main" src="assets/hud-panel.png" nine-slice="16" style="flex-grow: 1; flex-basis: 0; min-width: 0; padding: 14px; flex-direction: column; gap: 8px">
+      <panel style="flex-direction: row; align-items: center; gap: 12px; padding: 0px 12px">
+        <text role="muted" style="width: 34px; text-align: center; font-size: 11px; font-weight: 800">排名</text>
+        <box style="width: 36px" />
+        <text role="muted" style="flex-grow: 1; font-size: 11px; font-weight: 800">玩家</text>
+        <text role="muted" style="font-size: 11px; font-weight: 800">进度</text>
+        <text role="muted" style="width: 88px; text-align: right; font-size: 11px; font-weight: 800">赛季分数</text>
+      </panel>
+      <panel id="lb-rows" style="flex-direction: column; gap: 6px; flex-grow: 1">
+        <panel
+          id="lb-row-0"
+          src="assets/card-game.png"
+          nine-slice="14"
+          style="height: 48px; flex-direction: row; align-items: center; gap: 12px; padding: 0px 12px"
+        >
+          <text role="gold" style="width: 34px; text-align: center; font-size: 16px; font-weight: 800">1</text>
+          <image src="assets/avatar-king.png" style="width: 36px; height: 36px" />
+          <text role="title" style="flex-grow: 1; font-size: 14px; font-weight: 800">Nova</text>
+          <text role="muted" style="font-size: 12px">第 20 关</text>
+          <text id="lb-score-0" role="gold" style="width: 88px; text-align: right; font-size: 14px; font-weight: 800">9,840</text>
+        </panel>
+        <panel
+          id="lb-row-1"
+          src="assets/card-game.png"
+          nine-slice="14"
+          style="height: 48px; flex-direction: row; align-items: center; gap: 12px; padding: 0px 12px"
+        >
+          <text role="gold" style="width: 34px; text-align: center; font-size: 16px; font-weight: 800">2</text>
+          <image src="assets/avatar-knight.png" style="width: 36px; height: 36px" />
+          <text role="title" style="flex-grow: 1; font-size: 14px; font-weight: 800">Kael</text>
+          <text role="muted" style="font-size: 12px">第 20 关</text>
+          <text id="lb-score-1" role="gold" style="width: 88px; text-align: right; font-size: 14px; font-weight: 800">9,210</text>
+        </panel>
+        <panel
+          id="lb-row-2"
+          src="assets/card-game.png"
+          nine-slice="14"
+          style="height: 48px; flex-direction: row; align-items: center; gap: 12px; padding: 0px 12px"
+        >
+          <text role="gold" style="width: 34px; text-align: center; font-size: 16px; font-weight: 800">3</text>
+          <image src="assets/avatar-mage.png" style="width: 36px; height: 36px" />
+          <text role="title" style="flex-grow: 1; font-size: 14px; font-weight: 800">Lyra</text>
+          <text role="muted" style="font-size: 12px">第 19 关</text>
+          <text id="lb-score-2" role="gold" style="width: 88px; text-align: right; font-size: 14px; font-weight: 800">8,760</text>
+        </panel>
+        <panel
+          id="lb-row-3"
+          src="assets/card-highlight.png"
+          nine-slice="14"
+          style="height: 48px; flex-direction: row; align-items: center; gap: 12px; padding: 0px 12px"
+        >
+          <text role="muted" style="width: 34px; text-align: center; font-size: 16px; font-weight: 800">4</text>
+          <image src="assets/hero.png" style="width: 36px; height: 36px" />
+          <text role="accent" style="flex-grow: 1; font-size: 14px; font-weight: 800">ARIA（你）</text>
+          <text role="muted" style="font-size: 12px">第 6 关</text>
+          <text id="lb-me-score" role="accent" style="width: 88px; text-align: right; font-size: 14px; font-weight: 800">8,420</text>
+        </panel>
+        <panel
+          id="lb-row-4"
+          src="assets/card-game.png"
+          nine-slice="14"
+          style="height: 48px; flex-direction: row; align-items: center; gap: 12px; padding: 0px 12px"
+        >
+          <text role="muted" style="width: 34px; text-align: center; font-size: 16px; font-weight: 800">5</text>
+          <image src="assets/avatar-rogue.png" style="width: 36px; height: 36px" />
+          <text role="title" style="flex-grow: 1; font-size: 14px; font-weight: 800">Rook</text>
+          <text role="muted" style="font-size: 12px">第 18 关</text>
+          <text id="lb-score-4" role="gold" style="width: 88px; text-align: right; font-size: 14px; font-weight: 800">7,930</text>
+        </panel>
+        <panel
+          id="lb-row-5"
+          src="assets/card-game.png"
+          nine-slice="14"
+          style="height: 48px; flex-direction: row; align-items: center; gap: 12px; padding: 0px 12px"
+        >
+          <text role="muted" style="width: 34px; text-align: center; font-size: 16px; font-weight: 800">6</text>
+          <image src="assets/avatar-mage.png" style="width: 36px; height: 36px" />
+          <text role="title" style="flex-grow: 1; font-size: 14px; font-weight: 800">Mira</text>
+          <text role="muted" style="font-size: 12px">第 17 关</text>
+          <text id="lb-score-5" role="gold" style="width: 88px; text-align: right; font-size: 14px; font-weight: 800">7,540</text>
+        </panel>
+        <panel
+          id="lb-row-6"
+          src="assets/card-game.png"
+          nine-slice="14"
+          style="height: 48px; flex-direction: row; align-items: center; gap: 12px; padding: 0px 12px"
+        >
+          <text role="muted" style="width: 34px; text-align: center; font-size: 16px; font-weight: 800">7</text>
+          <image src="assets/avatar-rogue.png" style="width: 36px; height: 36px" />
+          <text role="title" style="flex-grow: 1; font-size: 14px; font-weight: 800">Fang</text>
+          <text role="muted" style="font-size: 12px">第 16 关</text>
+          <text id="lb-score-6" role="gold" style="width: 88px; text-align: right; font-size: 14px; font-weight: 800">7,120</text>
+        </panel>
+        <panel
+          id="lb-row-7"
+          src="assets/card-game.png"
+          nine-slice="14"
+          style="height: 48px; flex-direction: row; align-items: center; gap: 12px; padding: 0px 12px"
+        >
+          <text role="muted" style="width: 34px; text-align: center; font-size: 16px; font-weight: 800">8</text>
+          <image src="assets/avatar-knight.png" style="width: 36px; height: 36px" />
+          <text role="title" style="flex-grow: 1; font-size: 14px; font-weight: 800">Echo</text>
+          <text role="muted" style="font-size: 12px">第 15 关</text>
+          <text id="lb-score-7" role="gold" style="width: 88px; text-align: right; font-size: 14px; font-weight: 800">6,880</text>
+        </panel>
+      </panel>
+    </panel>
+
+    <panel id="lb-side" src="assets/hud-panel.png" nine-slice="16" style="width: 300px; padding: 16px; flex-direction: column; gap: 10px">
+      <text role="title" style="font-size: 16px; font-weight: 800">赛季奖励</text>
+      <image src="assets/icon-trophy.png" style="width: 84px; height: 84px; align-self: center" />
+      <text role="subtitle" style="font-size: 12px; line-height: 1.5; text-align: center">赛季结束时，排名前 100 的冒险者将获得限定披风与称号。</text>
+      <panel src="assets/card-game.png" nine-slice="14" style="padding: 10px; flex-direction: column; gap: 8px">
+        <panel style="flex-direction: row; align-items: center; gap: 8px">
+          <image src="assets/icon-coin.png" style="width: 18px; height: 18px" />
+          <text role="gold" style="font-size: 12px; font-weight: 800">5,000 金币</text>
+        </panel>
+        <panel style="flex-direction: row; align-items: center; gap: 8px">
+          <image src="assets/icon-gift.png" style="width: 18px; height: 18px" />
+          <text role="subtitle" style="font-size: 12px">限定称号「遗迹征服者」</text>
+        </panel>
+      </panel>
+      <box style="flex-grow: 1" />
+      
+      <button
+        id="lb-challenge-btn"
+        src="assets/menu-btn-primary.png"
+        hover-src="assets/menu-btn-primary-hover.png"
+        pressed-src="assets/menu-btn-primary-pressed.png"
+        nine-slice="18"
+        style="height: 48px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="openLevels"
+      >
+        <image src="assets/icon-play.png" style="width: 22px; height: 22px" />
+        <text role="title" style="font-size: 16px; font-weight: 800">挑战关卡</text>
+      </button>
+      
+      <button
+        id="lb-home-btn"
+        src="assets/menu-btn.png"
+        hover-src="assets/menu-btn-hover.png"
+        pressed-src="assets/menu-btn-pressed.png"
+        nine-slice="18"
+        style="height: 44px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="backHome"
+      >
+        <image src="assets/icon-home.png" style="width: 22px; height: 22px" />
+        <text role="title" style="font-size: 16px; font-weight: 800">返回主页</text>
+      </button>
+      <text role="muted" style="font-size: 10px; text-align: center">排行榜每周一 05:00 重置</text>
+    </panel>
+  </panel>
+</screen>

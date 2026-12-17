@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b1626"/>
+      <stop offset="0.55" stop-color="#1b1220"/>
+      <stop offset="1" stop-color="#0c0912"/>
+    </linearGradient>
+    <radialGradient id="lantern" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe3a3" stop-opacity="0.85"/>
+      <stop offset="0.35" stop-color="#fb923c" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.76">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.72"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <g>
+    <circle cx="70" cy="86" r="58" fill="url(#lantern)"/>
+    <circle cx="182" cy="58" r="48" fill="url(#lantern)"/>
+    <circle cx="304" cy="92" r="54" fill="url(#lantern)"/>
+    <circle cx="440" cy="64" r="46" fill="url(#lantern)"/>
+    <circle cx="566" cy="86" r="58" fill="url(#lantern)"/>
+  </g>
+  <g stroke="#3a2334" stroke-width="2" fill="none">
+    <path d="M0 22 Q160 62 320 28 Q480 0 640 34"/>
+  </g>
+  <g>
+    <ellipse cx="70" cy="84" rx="11" ry="15" fill="#fb923c" opacity="0.75"/>
+    <ellipse cx="182" cy="54" rx="10" ry="13" fill="#fcd34d" opacity="0.7"/>
+    <ellipse cx="304" cy="90" rx="12" ry="16" fill="#f97316" opacity="0.7"/>
+    <ellipse cx="440" cy="60" rx="10" ry="13" fill="#fcd34d" opacity="0.65"/>
+    <ellipse cx="566" cy="84" rx="11" ry="15" fill="#fb923c" opacity="0.7"/>
+  </g>
+  <g fill="#0b0812" opacity="0.9">
+    <path d="M0 400 V300 Q60 280 120 292 L168 280 V400 Z"/>
+    <path d="M472 400 V276 L532 268 Q600 284 640 276 V400 Z"/>
+    <path d="M220 400 V326 L320 312 L420 326 V400 Z"/>
+    <rect x="36" y="292" width="14" height="72" fill="#0e0a14"/>
+    <rect x="590" y="280" width="14" height="80" fill="#0e0a14"/>
+  </g>
+  <g fill="#fbbf24" opacity="0.5">
+    <circle cx="126" cy="222" r="2"/>
+    <circle cx="342" cy="238" r="1.6"/>
+    <circle cx="498" cy="214" r="2"/>
+    <circle cx="252" cy="166" r="1.4"/>
+    <circle cx="404" cy="176" r="1.8"/>
+  </g>
+  <rect width="640" height="400" fill="url(#vignette)"/>
+</svg>

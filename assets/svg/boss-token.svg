@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="150" viewBox="0 0 140 150">
+  <defs>
+    <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a2b22"/>
+      <stop offset="0.5" stop-color="#251a15"/>
+      <stop offset="1" stop-color="#100b09"/>
+    </linearGradient>
+    <linearGradient id="moss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f7d58"/>
+      <stop offset="1" stop-color="#1b4030"/>
+    </linearGradient>
+    <radialGradient id="eye" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff1f2"/>
+      <stop offset="0.4" stop-color="#fb7185"/>
+      <stop offset="1" stop-color="#7f1d1d"/>
+    </radialGradient>
+    <radialGradient id="aura" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f97316" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="70" cy="136" rx="44" ry="9" fill="#000000" opacity="0.45"/>
+  <circle cx="70" cy="72" r="66" fill="url(#aura)"/>
+  <path d="M44 140 Q36 110 44 88 Q32 82 22 70 Q34 72 46 78 Q40 56 48 36 Q52 22 64 16 Q58 30 62 42 Q66 30 74 22 Q72 40 78 52 Q86 34 98 26 Q94 42 92 58 Q106 48 120 44 Q108 60 100 76 Q112 74 124 82 Q108 86 98 96 Q104 116 96 140 Q84 146 70 140 Q58 146 44 140 Z" fill="url(#trunk)" stroke="#5b4032" stroke-opacity="0.55" stroke-width="1.5"/>
+  <path d="M48 40 Q58 28 68 34 Q76 28 88 36 Q82 50 72 54 Q58 52 48 40 Z" fill="url(#moss)" opacity="0.8"/>
+  <path d="M84 92 Q98 86 106 96 Q98 106 84 102 Z" fill="url(#moss)" opacity="0.65"/>
+  <path d="M52 70 Q58 66 64 71 Q58 75 52 70 Z" fill="url(#eye)"/>
+  <path d="M78 69 Q84 65 90 70 Q84 74 78 69 Z" fill="url(#eye)"/>
+  <path d="M60 88 Q70 98 80 88 Q76 104 70 104 Q64 104 60 88 Z" fill="#090606"/>
+  <path d="M64 92 L66 98 M70 94 L70 101 M76 92 L74 98" stroke="#d6b98c" stroke-opacity="0.5" stroke-width="1.4"/>
+  <path d="M70 102 Q50 108 42 126 M70 102 Q90 108 98 126 M70 104 V136" fill="none" stroke="#4a3529" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+  <path d="M50 60 Q70 50 90 60" fill="none" stroke="#6b4a36" stroke-opacity="0.5" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060a1a"/>
+      <stop offset="0.55" stop-color="#152548"/>
+      <stop offset="0.8" stop-color="#2b3b6a"/>
+      <stop offset="1" stop-color="#0d1630"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="0.74" cy="0.24" r="0.5">
+      <stop offset="0" stop-color="#dbeafe" stop-opacity="0.55"/>
+      <stop offset="0.4" stop-color="#7aa7e8" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#7aa7e8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moon" cx="0.38" cy="0.34" r="0.75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#e6ecff"/>
+      <stop offset="1" stop-color="#b4c3ea"/>
+    </radialGradient>
+    <linearGradient id="ruin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2b4d"/>
+      <stop offset="1" stop-color="#070c1a"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.46" r="0.72">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.7"/>
+    </radialGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111c38"/>
+      <stop offset="1" stop-color="#050811"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#sky)"/>
+  <g fill="#e0ecff">
+    <circle cx="36" cy="44" r="1.3" opacity="0.7"/>
+    <circle cx="96" cy="22" r="1" opacity="0.5"/>
+    <circle cx="176" cy="58" r="1.2" opacity="0.65"/>
+    <circle cx="240" cy="30" r="0.9" opacity="0.5"/>
+    <circle cx="318" cy="74" r="1.1" opacity="0.55"/>
+    <circle cx="372" cy="32" r="1.4" opacity="0.7"/>
+    <circle cx="424" cy="66" r="0.9" opacity="0.45"/>
+    <circle cx="586" cy="102" r="1.2" opacity="0.55"/>
+    <circle cx="608" cy="40" r="1" opacity="0.6"/>
+    <circle cx="132" cy="118" r="0.8" opacity="0.4"/>
+  </g>
+  <rect width="640" height="400" fill="url(#moonGlow)"/>
+  <circle cx="474" cy="98" r="54" fill="#cfe0ff" opacity="0.16"/>
+  <circle cx="474" cy="98" r="34" fill="url(#moon)"/>
+  <circle cx="464" cy="88" r="7" fill="#b8c6ea" opacity="0.45"/>
+  <circle cx="484" cy="106" r="4.5" fill="#b8c6ea" opacity="0.4"/>
+  <path d="M0 258 L70 210 L128 240 L196 188 L262 232 L330 206 L402 246 L460 200 L520 238 L580 208 L640 240 L640 400 L0 400 Z" fill="#0d1630" opacity="0.8"/>
+  <rect y="250" width="640" height="70" fill="#9fc4ff" opacity="0.07"/>
+  <!-- ruins gate -->
+  <g fill="url(#ruin)">
+    <path d="M300 400 V232 H322 V206 H344 V232 H388 V206 H410 V232 H432 V400 Z"/>
+    <path d="M306 232 Q366 150 426 232 H410 Q366 176 322 232 Z"/>
+    <rect x="332" y="252" width="24" height="86" rx="10" fill="#060a17"/>
+    <rect x="376" y="252" width="24" height="86" rx="10" fill="#060a17"/>
+    <path d="M352 338 Q366 300 380 338 Z" fill="#1b2a48"/>
+    <rect x="270" y="282" width="34" height="118" rx="4"/>
+    <rect x="428" y="288" width="36" height="112" rx="4"/>
+    <rect x="258" y="272" width="58" height="12" rx="4"/>
+    <rect x="416" y="278" width="60" height="12" rx="4"/>
+  </g>
+  <circle cx="366" cy="252" r="9" fill="#7dd3fc" opacity="0.35"/>
+  <circle cx="366" cy="252" r="4" fill="#bae6fd"/>
+  <path d="M0 316 Q160 296 320 318 Q480 340 640 304 L640 400 L0 400 Z" fill="url(#ground)"/>
+  <g fill="#0a1326" opacity="0.9">
+    <path d="M40 400 V330 L56 360 L74 316 L94 366 L112 340 L132 400 Z"/>
+    <path d="M500 400 V336 L520 366 L542 322 L562 370 L584 344 L604 400 Z"/>
+  </g>
+  <g fill="#ffe9a8">
+    <circle cx="230" cy="290" r="1.5" opacity="0.8"/>
+    <circle cx="416" cy="330" r="1.2" opacity="0.6"/>
+    <circle cx="522" cy="306" r="1.4" opacity="0.7"/>
+    <circle cx="162" cy="344" r="1.1" opacity="0.55"/>
+  </g>
+  <rect width="640" height="400" fill="url(#vignette)"/>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7dd3fc" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#6366f1" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fef3c7"/>
+      <stop offset="0.45" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <radialGradient id="core" cx="0.5" cy="0.42" r="0.65">
+      <stop offset="0" stop-color="#23315f"/>
+      <stop offset="1" stop-color="#080e20"/>
+    </radialGradient>
+  </defs>
+  <circle cx="64" cy="64" r="62" fill="url(#halo)"/>
+  <circle cx="64" cy="64" r="50" fill="url(#core)" stroke="url(#ring)" stroke-width="4"/>
+  <circle cx="64" cy="64" r="44" fill="none" stroke="#93c5fd" stroke-opacity="0.28" stroke-width="1.5"/>
+  <path d="M64 26 A28 28 0 1 0 88 78 A22 22 0 1 1 64 26 Z" fill="#fef3c7" transform="translate(-4 0)"/>
+  <path d="M82 40 L96 60 L85 62 L76 46 Z" fill="url(#blade)"/>
+  <path d="M74 56 L84 66 L79 72 L69 62 Z" fill="#fbbf24"/>
+  <path d="M70 66 L56 88 L60 90 L76 70 Z" fill="#fbbf24" stroke="#92400e" stroke-width="1.2"/>
+  <g fill="#fef3c7">
+    <circle cx="64" cy="9" r="2.2"/>
+    <circle cx="64" cy="119" r="2.2"/>
+    <circle cx="9" cy="64" r="2.2"/>
+    <circle cx="119" cy="64" r="2.2"/>
+  </g>
+</svg>

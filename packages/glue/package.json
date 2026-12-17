@@ -1,0 +1,43 @@
+{
+  "name": "@ndui/glue",
+  "version": "0.1.0",
+  "description": "NDUI platform glue layer: render backend, input messages and callback reporting",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./claygl": {
+      "types": "./dist/h5-claygl.d.ts",
+      "import": "./dist/h5-claygl.js"
+    },
+    "./webgl": {
+      "types": "./dist/h5-webgl.d.ts",
+      "import": "./dist/h5-webgl.js"
+    },
+    "./minigame": {
+      "types": "./dist/minigame.d.ts",
+      "import": "./dist/minigame.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ndui/core": "0.1.0",
+    "@ndui/render-webgl": "0.1.0",
+    "@ndui/render-claygl": "0.1.0",
+    "@ndui/input-dom": "0.1.0",
+    "@ndui/input-minigame": "0.1.0",
+    "@ndui/text-canvas": "0.1.0"
+  }
+}

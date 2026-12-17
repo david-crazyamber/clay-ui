@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="80" viewBox="0 0 64 80">
+  <defs>
+    <linearGradient id="cloak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f6f8f"/>
+      <stop offset="1" stop-color="#122036"/>
+    </linearGradient>
+    <linearGradient id="sword" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.6" stop-color="#dbeafe"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7dd3fc" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="74" rx="20" ry="5" fill="#000000" opacity="0.4"/>
+  <circle cx="48" cy="34" r="16" fill="url(#glow)"/>
+  <path d="M18 70 Q14 50 22 34 Q26 26 34 26 Q44 28 46 42 Q48 56 42 70 Q34 74 26 72 Z" fill="url(#cloak)" stroke="#8bc4e6" stroke-opacity="0.35" stroke-width="1.2"/>
+  <path d="M34 26 C29 26 26 22 27 17 C28 12 34 10 39 13 C43 15 44 21 41 25 Z" fill="#2f5a7a" stroke="#8bc4e6" stroke-opacity="0.4" stroke-width="1"/>
+  <path d="M31 18 Q34 16 38 18 Q36 21 32 21 Z" fill="#0b1526"/>
+  <circle cx="35" cy="19" r="1" fill="#7dd3fc"/>
+  <path d="M42 40 L58 12 L61 14 L47 44 Z" fill="url(#sword)"/>
+  <path d="M41 40 L48 43 L46 47 L39 44 Z" fill="#f3d08a" stroke="#8a6a3d" stroke-width="1"/>
+  <path d="M24 46 Q30 42 36 46 L35 60 Q30 64 25 60 Z" fill="#1a3148" opacity="0.8"/>
+  <path d="M30 40 L30 68" stroke="#f3d08a" stroke-opacity="0.5" stroke-width="1.5"/>
+</svg>

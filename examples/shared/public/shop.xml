@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="shop-root" src="assets/bg-shop.png" style="flex-direction: column; padding: 16px; gap: 12px">
+  <panel id="shop-top" style="flex-direction: row; align-items: center; gap: 12px">
+
+      <button
+        id="back-btn"
+        src="assets/hud-button.png"
+        hover-src="assets/hud-button-hover.png"
+        pressed-src="assets/hud-button-pressed.png"
+        nine-slice="12"
+        style="width: 40px; height: 40px; align-items: center; justify-content: center"
+        on-click="backHome"
+      >
+        <image src="assets/icon-arrow-left.png" style="width: 20px; height: 20px" />
+      </button>
+    <panel style="flex-direction: column; gap: 1px">
+      <text role="title" style="font-size: 26px; font-weight: 800">月影商店</text>
+      <text role="accent" style="font-size: 12px; font-weight: 700">使用金币与月石兑换补给与装备</text>
+    </panel>
+    <box style="flex-grow: 1" />
+
+    <panel src="assets/hud-panel.png" nine-slice="16" style="flex-direction: row; align-items: center; gap: 14px; padding: 8px 14px">
+      <panel style="flex-direction: row; align-items: center; gap: 5px">
+        <image src="assets/icon-coin.png" style="width: 20px; height: 20px" />
+        <text id="shop-coins" role="gold" style="font-size: 14px; font-weight: 800">1,280</text>
+      </panel>
+      <panel style="flex-direction: row; align-items: center; gap: 5px">
+        <image src="assets/icon-gem.png" style="width: 20px; height: 20px" />
+        <text id="shop-gems" role="accent" style="font-size: 14px; font-weight: 800">42</text>
+      </panel>
+    </panel>
+  </panel>
+
+  <panel id="shop-body" style="flex-grow: 1; flex-basis: 0; min-height: 0; flex-direction: row; gap: 14px">
+    <panel id="shop-main" src="assets/hud-panel.png" nine-slice="16" style="flex-grow: 1; flex-basis: 0; min-width: 0; padding: 14px; flex-direction: column; gap: 10px">
+      <panel style="flex-direction: row; align-items: center; gap: 10px">
+        <text role="title" style="font-size: 16px; font-weight: 800">精选商品</text>
+        <box style="flex-grow: 1" />
+        <text role="muted" style="font-size: 11px">每日 05:00 刷新</text>
+      </panel>
+      <panel style="flex-direction: row; gap: 10px; flex-grow: 1; flex-basis: 0; min-height: 0">
+          <panel
+            id="item-1"
+            src="assets/card-game.png"
+            nine-slice="14"
+            style="flex-grow: 1; flex-basis: 0; padding: 12px; flex-direction: column; align-items: center; gap: 4px"
+          >
+            <image src="assets/icon-sword.png" style="width: 56px; height: 56px" />
+            <text role="title" style="font-size: 14px; font-weight: 800">疾风之刃</text>
+            <text role="muted" style="font-size: 11px; line-height: 1.3; text-align: center">攻击速度 +15%</text>
+            <box style="flex-grow: 1" />
+            <panel style="flex-direction: row; align-items: center; gap: 6px">
+              <image src="assets/icon-coin.png" style="width: 16px; height: 16px" />
+              <text role="gold" style="font-size: 13px; font-weight: 800">1,200</text>
+            </panel>
+            <button
+              id="buy-1"
+              src="assets/hud-button.png"
+              hover-src="assets/hud-button-hover.png"
+              pressed-src="assets/hud-button-pressed.png"
+              nine-slice="12"
+              style="height: 32px; padding: 0px 16px; flex-direction: row; align-items: center; justify-content: center"
+              on-click="buyItem"
+            >
+              <text id="buy-1-label" role="title" style="font-size: 12px; font-weight: 800">购买</text>
+            </button>
+          </panel>
+          <panel
+            id="item-2"
+            src="assets/card-game.png"
+            nine-slice="14"
+            style="flex-grow: 1; flex-basis: 0; padding: 12px; flex-direction: column; align-items: center; gap: 4px"
+          >
+            <image src="assets/icon-fire.png" style="width: 56px; height: 56px" />
+            <text role="title" style="font-size: 14px; font-weight: 800">烈焰核心</text>
+            <text role="muted" style="font-size: 11px; line-height: 1.3; text-align: center">火系技能伤害 +20%</text>
+            <box style="flex-grow: 1" />
+            <panel style="flex-direction: row; align-items: center; gap: 6px">
+              <image src="assets/icon-coin.png" style="width: 16px; height: 16px" />
+              <text role="gold" style="font-size: 13px; font-weight: 800">900</text>
+            </panel>
+            <button
+              id="buy-2"
+              src="assets/hud-button.png"
+              hover-src="assets/hud-button-hover.png"
+              pressed-src="assets/hud-button-pressed.png"
+              nine-slice="12"
+              style="height: 32px; padding: 0px 16px; flex-direction: row; align-items: center; justify-content: center"
+              on-click="buyItem"
+            >
+              <text id="buy-2-label" role="title" style="font-size: 12px; font-weight: 800">购买</text>
+            </button>
+          </panel>
+          <panel
+            id="item-3"
+            src="assets/card-game.png"
+            nine-slice="14"
+            style="flex-grow: 1; flex-basis: 0; padding: 12px; flex-direction: column; align-items: center; gap: 4px"
+          >
+            <image src="assets/icon-shield.png" style="width: 56px; height: 56px" />
+            <text role="title" style="font-size: 14px; font-weight: 800">守护者之盾</text>
+            <text role="muted" style="font-size: 11px; line-height: 1.3; text-align: center">每关格挡一次重击</text>
+            <box style="flex-grow: 1" />
+            <panel style="flex-direction: row; align-items: center; gap: 6px">
+              <image src="assets/icon-coin.png" style="width: 16px; height: 16px" />
+              <text role="gold" style="font-size: 13px; font-weight: 800">800</text>
+            </panel>
+            <button
+              id="buy-3"
+              src="assets/hud-button.png"
+              hover-src="assets/hud-button-hover.png"
+              pressed-src="assets/hud-button-pressed.png"
+              nine-slice="12"
+              style="height: 32px; padding: 0px 16px; flex-direction: row; align-items: center; justify-content: center"
+              on-click="buyItem"
+            >
+              <text id="buy-3-label" role="title" style="font-size: 12px; font-weight: 800">购买</text>
+            </button>
+          </panel>
+      </panel>
+      <panel style="flex-direction: row; gap: 10px; flex-grow: 1; flex-basis: 0; min-height: 0">
+          <panel
+            id="item-4"
+            src="assets/card-game.png"
+            nine-slice="14"
+            style="flex-grow: 1; flex-basis: 0; padding: 12px; flex-direction: column; align-items: center; gap: 4px"
+          >
+            <image src="assets/icon-potion.png" style="width: 56px; height: 56px" />
+            <text role="title" style="font-size: 14px; font-weight: 800">生命药剂礼包</text>
+            <text role="muted" style="font-size: 11px; line-height: 1.3; text-align: center">生命药水 ×3</text>
+            <box style="flex-grow: 1" />
+            <panel style="flex-direction: row; align-items: center; gap: 6px">
+              <image src="assets/icon-coin.png" style="width: 16px; height: 16px" />
+              <text role="gold" style="font-size: 13px; font-weight: 800">120</text>
+            </panel>
+            <button
+              id="buy-4"
+              src="assets/hud-button.png"
+              hover-src="assets/hud-button-hover.png"
+              pressed-src="assets/hud-button-pressed.png"
+              nine-slice="12"
+              style="height: 32px; padding: 0px 16px; flex-direction: row; align-items: center; justify-content: center"
+              on-click="buyItem"
+            >
+              <text id="buy-4-label" role="title" style="font-size: 12px; font-weight: 800">购买</text>
+            </button>
+          </panel>
+          <panel
+            id="item-5"
+            src="assets/card-game.png"
+            nine-slice="14"
+            style="flex-grow: 1; flex-basis: 0; padding: 12px; flex-direction: column; align-items: center; gap: 4px"
+          >
+            <image src="assets/icon-mana.png" style="width: 56px; height: 56px" />
+            <text role="title" style="font-size: 14px; font-weight: 800">魔力药剂礼包</text>
+            <text role="muted" style="font-size: 11px; line-height: 1.3; text-align: center">魔力药水 ×2</text>
+            <box style="flex-grow: 1" />
+            <panel style="flex-direction: row; align-items: center; gap: 6px">
+              <image src="assets/icon-coin.png" style="width: 16px; height: 16px" />
+              <text role="gold" style="font-size: 13px; font-weight: 800">100</text>
+            </panel>
+            <button
+              id="buy-5"
+              src="assets/hud-button.png"
+              hover-src="assets/hud-button-hover.png"
+              pressed-src="assets/hud-button-pressed.png"
+              nine-slice="12"
+              style="height: 32px; padding: 0px 16px; flex-direction: row; align-items: center; justify-content: center"
+              on-click="buyItem"
+            >
+              <text id="buy-5-label" role="title" style="font-size: 12px; font-weight: 800">购买</text>
+            </button>
+          </panel>
+          <panel
+            id="item-6"
+            src="assets/card-game.png"
+            nine-slice="14"
+            style="flex-grow: 1; flex-basis: 0; padding: 12px; flex-direction: column; align-items: center; gap: 4px"
+          >
+            <image src="assets/icon-dash.png" style="width: 56px; height: 56px" />
+            <text role="title" style="font-size: 14px; font-weight: 800">月影披风</text>
+            <text role="muted" style="font-size: 11px; line-height: 1.3; text-align: center">闪避冷却 -25%</text>
+            <box style="flex-grow: 1" />
+            <panel style="flex-direction: row; align-items: center; gap: 6px">
+              <image src="assets/icon-gem.png" style="width: 16px; height: 16px" />
+              <text role="gold" style="font-size: 13px; font-weight: 800">260</text>
+            </panel>
+            <button
+              id="buy-6"
+              src="assets/hud-button.png"
+              hover-src="assets/hud-button-hover.png"
+              pressed-src="assets/hud-button-pressed.png"
+              nine-slice="12"
+              style="height: 32px; padding: 0px 16px; flex-direction: row; align-items: center; justify-content: center"
+              on-click="buyItem"
+            >
+              <text id="buy-6-label" role="title" style="font-size: 12px; font-weight: 800">购买</text>
+            </button>
+          </panel>
+      </panel>
+      <text id="shop-toast" role="accent" style="font-size: 12px; text-align: center; min-height: 16px">选择商品进行兑换</text>
+    </panel>
+
+    <panel
+      id="shop-deal"
+      src="assets/hud-panel-parchment.png"
+      nine-slice="16"
+      style="width: 286px; padding: 16px; flex-direction: column; gap: 10px"
+    >
+      <text style="font-size: 17px; font-weight: 800; color: #3b2a1c">今日特惠</text>
+      <image src="assets/icon-gift.png" style="width: 76px; height: 76px; align-self: center" />
+      <text style="font-size: 11px; font-weight: 800; color: #6b4423; text-align: center">月影限定礼包</text>
+      <text style="font-size: 12px; line-height: 1.5; color: #4a3420; text-align: center">包含月影披风、500 月石与限定头像框，仅售 128 月石。</text>
+      <box style="flex-grow: 1" />
+      
+      <button
+        id="shop-deal-btn"
+        src="assets/menu-btn-primary.png"
+        hover-src="assets/menu-btn-primary-hover.png"
+        pressed-src="assets/menu-btn-primary-pressed.png"
+        nine-slice="18"
+        style="height: 46px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="weeklyDeal"
+      >
+        <image src="assets/icon-gem.png" style="width: 22px; height: 22px" />
+        <text role="title" style="font-size: 16px; font-weight: 800">查看礼包</text>
+      </button>
+      
+      <button
+        id="shop-home-btn"
+        src="assets/menu-btn.png"
+        hover-src="assets/menu-btn-hover.png"
+        pressed-src="assets/menu-btn-pressed.png"
+        nine-slice="18"
+        style="height: 44px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="backHome"
+      >
+        <image src="assets/icon-home.png" style="width: 22px; height: 22px" />
+        <text role="title" style="font-size: 16px; font-weight: 800">返回主页</text>
+      </button>
+    </panel>
+  </panel>
+</screen>

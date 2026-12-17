@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="levels-root" src="assets/bg-map.png" style="flex-direction: column; padding: 16px; gap: 12px">
+  <panel id="levels-top" style="flex-direction: row; align-items: center; gap: 12px">
+
+      <button
+        id="back-btn"
+        src="assets/hud-button.png"
+        hover-src="assets/hud-button-hover.png"
+        pressed-src="assets/hud-button-pressed.png"
+        nine-slice="12"
+        style="width: 40px; height: 40px; align-items: center; justify-content: center"
+        on-click="backHome"
+      >
+        <image src="assets/icon-arrow-left.png" style="width: 20px; height: 20px" />
+      </button>
+    <panel style="flex-direction: column; gap: 1px">
+      <text role="title" style="font-size: 26px; font-weight: 800">关卡选择</text>
+      <text role="accent" style="font-size: 12px; font-weight: 700">第一章 · 月影遗迹</text>
+    </panel>
+    <box style="flex-grow: 1" />
+
+    <panel src="assets/hud-panel.png" nine-slice="16" style="flex-direction: row; align-items: center; gap: 14px; padding: 8px 14px">
+      <panel style="flex-direction: row; align-items: center; gap: 5px">
+        <image src="assets/icon-coin.png" style="width: 20px; height: 20px" />
+        <text id="levels-coins" role="gold" style="font-size: 14px; font-weight: 800">1,280</text>
+      </panel>
+      <panel style="flex-direction: row; align-items: center; gap: 5px">
+        <image src="assets/icon-gem.png" style="width: 20px; height: 20px" />
+        <text id="levels-gems" role="accent" style="font-size: 14px; font-weight: 800">42</text>
+      </panel>
+    </panel>
+  </panel>
+
+  <panel id="levels-body" style="flex-grow: 1; flex-basis: 0; min-height: 0; flex-direction: row; gap: 14px">
+    <panel
+      id="levels-main"
+      src="assets/hud-panel.png"
+      nine-slice="16"
+      style="flex-grow: 1; flex-basis: 0; min-width: 0; padding: 16px; flex-direction: column; gap: 10px"
+    >
+      <panel style="flex-direction: row; align-items: center; gap: 10px">
+        <text role="title" style="font-size: 16px; font-weight: 800">第一章 · 月影遗迹</text>
+        <text id="levels-progress" role="subtitle" style="font-size: 12px">共 20 关 · 已通关 5 关</text>
+        <box style="flex-grow: 1" />
+        <text role="muted" style="font-size: 11px">点击圆点选择关卡</text>
+      </panel>
+
+      <panel
+        id="level-dots"
+        style="width: 392px; align-self: center; flex-direction: row; flex-wrap: wrap; gap: 14px; justify-content: center; padding: 10px 0px"
+      >
+          <button
+            id="level-1"
+            src="assets/level-dot-done.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-1-num" style="font-size: 16px; font-weight: 800; color: #ecfdf5">1</text>
+          </button>
+          <button
+            id="level-2"
+            src="assets/level-dot-done.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-2-num" style="font-size: 16px; font-weight: 800; color: #ecfdf5">2</text>
+          </button>
+          <button
+            id="level-3"
+            src="assets/level-dot-done.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-3-num" style="font-size: 16px; font-weight: 800; color: #ecfdf5">3</text>
+          </button>
+          <button
+            id="level-4"
+            src="assets/level-dot-done.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-4-num" style="font-size: 16px; font-weight: 800; color: #ecfdf5">4</text>
+          </button>
+          <button
+            id="level-5"
+            src="assets/level-dot-done.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-5-num" style="font-size: 16px; font-weight: 800; color: #ecfdf5">5</text>
+          </button>
+          <button
+            id="level-6"
+            src="assets/level-dot-current.png"
+            selected-src="assets/level-dot-selected.png"
+            selected="true"
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-6-num" style="font-size: 16px; font-weight: 800; color: #ffffff">6</text>
+          </button>
+          <button
+            id="level-7"
+            src="assets/level-dot-locked.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-7-num" style="font-size: 16px; font-weight: 800; color: #94a3b8">7</text>
+          </button>
+          <button
+            id="level-8"
+            src="assets/level-dot-locked.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-8-num" style="font-size: 16px; font-weight: 800; color: #94a3b8">8</text>
+          </button>
+          <button
+            id="level-9"
+            src="assets/level-dot-locked.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-9-num" style="font-size: 16px; font-weight: 800; color: #94a3b8">9</text>
+          </button>
+          <button
+            id="level-10"
+            src="assets/level-dot-locked.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-10-num" style="font-size: 16px; font-weight: 800; color: #94a3b8">10</text>
+          </button>
+          <button
+            id="level-11"
+            src="assets/level-dot-locked.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-11-num" style="font-size: 16px; font-weight: 800; color: #94a3b8">11</text>
+          </button>
+          <button
+            id="level-12"
+            src="assets/level-dot-locked.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-12-num" style="font-size: 16px; font-weight: 800; color: #94a3b8">12</text>
+          </button>
+          <button
+            id="level-13"
+            src="assets/level-dot-locked.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-13-num" style="font-size: 16px; font-weight: 800; color: #94a3b8">13</text>
+          </button>
+          <button
+            id="level-14"
+            src="assets/level-dot-locked.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-14-num" style="font-size: 16px; font-weight: 800; color: #94a3b8">14</text>
+          </button>
+          <button
+            id="level-15"
+            src="assets/level-dot-locked.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-15-num" style="font-size: 16px; font-weight: 800; color: #94a3b8">15</text>
+          </button>
+          <button
+            id="level-16"
+            src="assets/level-dot-locked.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-16-num" style="font-size: 16px; font-weight: 800; color: #94a3b8">16</text>
+          </button>
+          <button
+            id="level-17"
+            src="assets/level-dot-locked.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-17-num" style="font-size: 16px; font-weight: 800; color: #94a3b8">17</text>
+          </button>
+          <button
+            id="level-18"
+            src="assets/level-dot-locked.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-18-num" style="font-size: 16px; font-weight: 800; color: #94a3b8">18</text>
+          </button>
+          <button
+            id="level-19"
+            src="assets/level-dot-locked.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-19-num" style="font-size: 16px; font-weight: 800; color: #94a3b8">19</text>
+          </button>
+          <button
+            id="level-20"
+            src="assets/level-dot-locked.png"
+            selected-src="assets/level-dot-selected.png"
+            
+            style="width: 54px; height: 54px; align-items: center; justify-content: center"
+            on-click="selectLevel"
+          >
+            <text id="level-20-num" style="font-size: 16px; font-weight: 800; color: #94a3b8">20</text>
+          </button>
+      </panel>
+
+      <box style="flex-grow: 1" />
+
+      <panel id="levels-legend" style="flex-direction: row; gap: 18px; justify-content: center; align-items: center">
+        <panel style="flex-direction: row; align-items: center; gap: 6px">
+          <image src="assets/level-dot-done.png" style="width: 18px; height: 18px" />
+          <text role="muted" style="font-size: 11px">已通关</text>
+        </panel>
+        <panel style="flex-direction: row; align-items: center; gap: 6px">
+          <image src="assets/level-dot-current.png" style="width: 18px; height: 18px" />
+          <text role="muted" style="font-size: 11px">当前关卡</text>
+        </panel>
+        <panel style="flex-direction: row; align-items: center; gap: 6px">
+          <image src="assets/level-dot-locked.png" style="width: 18px; height: 18px" />
+          <text role="muted" style="font-size: 11px">未解锁</text>
+        </panel>
+        <panel style="flex-direction: row; align-items: center; gap: 6px">
+          <image src="assets/level-dot-selected.png" style="width: 18px; height: 18px" />
+          <text role="muted" style="font-size: 11px">已选中</text>
+        </panel>
+      </panel>
+      <text id="levels-toast" role="accent" style="font-size: 12px; text-align: center; min-height: 16px">选择关卡后点击开始挑战</text>
+    </panel>
+
+    <panel
+      id="levels-side"
+      src="assets/hud-panel.png"
+      nine-slice="16"
+      style="width: 304px; padding: 16px; flex-direction: column; gap: 10px"
+    >
+      <text role="title" style="font-size: 16px; font-weight: 800">关卡详情</text>
+      <panel style="flex-direction: row; align-items: center; gap: 12px">
+        <image id="level-info-badge" src="assets/level-dot-current.png" style="width: 62px; height: 62px" />
+        <panel style="flex-direction: column; gap: 2px; flex-grow: 1">
+          <text id="level-info-title" role="accent" style="font-size: 19px; font-weight: 800">第 6 关</text>
+          <text id="level-info-name" role="title" style="font-size: 15px; font-weight: 800">幽光沼泽</text>
+        </panel>
+      </panel>
+
+      <panel style="flex-direction: row; align-items: center; gap: 6px">
+        <image id="level-star-1" src="assets/star-gold.png" style="width: 24px; height: 24px; opacity: 0.25" />
+        <image id="level-star-2" src="assets/star-gold.png" style="width: 24px; height: 24px; opacity: 0.25" />
+        <image id="level-star-3" src="assets/star-gold.png" style="width: 24px; height: 24px; opacity: 0.25" />
+        <box style="width: 6px" />
+        <text id="level-best" role="subtitle" style="font-size: 12px">尚未挑战</text>
+      </panel>
+
+      <text id="level-info-desc" role="subtitle" style="font-size: 12px; line-height: 1.5">幽光沼泽中潜伏着汲取月光的怪异生物，穿越泥沼并击败盘踞于此的守卫。</text>
+
+      <panel
+        id="level-tip-card"
+        src="assets/card-game.png"
+        nine-slice="14"
+        style="padding: 10px; flex-direction: column; gap: 4px"
+      >
+        <text role="gold" style="font-size: 11px; font-weight: 800">通关奖励</text>
+        <panel style="flex-direction: row; align-items: center; gap: 6px">
+          <image src="assets/icon-coin.png" style="width: 16px; height: 16px" />
+          <text role="subtitle" style="font-size: 12px">首通金币 + 关卡评分奖励</text>
+        </panel>
+      </panel>
+
+      <box style="flex-grow: 1" />
+      
+      <button
+        id="start-level-btn"
+        src="assets/menu-btn-primary.png"
+        hover-src="assets/menu-btn-primary-hover.png"
+        pressed-src="assets/menu-btn-primary-pressed.png"
+        nine-slice="18"
+        style="height: 52px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="startLevel"
+      >
+        <image src="assets/icon-play.png" style="width: 22px; height: 22px" />
+        <text id="start-level-label" role="title" style="font-size: 16px; font-weight: 800">开始挑战</text>
+      </button>
+      
+      <button
+        id="levels-home-btn"
+        src="assets/menu-btn.png"
+        hover-src="assets/menu-btn-hover.png"
+        pressed-src="assets/menu-btn-pressed.png"
+        nine-slice="18"
+        style="height: 44px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="backHome"
+      >
+        <image src="assets/icon-home.png" style="width: 22px; height: 22px" />
+        <text role="title" style="font-size: 16px; font-weight: 800">返回主页</text>
+      </button>
+    </panel>
+  </panel>
+</screen>

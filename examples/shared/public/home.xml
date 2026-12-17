@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="home-root" src="assets/bg-home.png" style="flex-direction: column; padding: 18px; gap: 12px">
+  <panel id="home-top" style="flex-direction: row; align-items: center; gap: 12px">
+    <image id="home-logo" src="assets/logo.png" style="width: 70px; height: 70px" />
+    <panel style="flex-direction: column; gap: 2px">
+      <text id="home-title" role="title" style="font-size: 32px; font-weight: 800">MOONLIT RUINS</text>
+      <text id="home-subtitle" role="accent" style="font-size: 13px; font-weight: 700">影月遗迹 · 动作 RPG</text>
+    </panel>
+    <box style="flex-grow: 1" />
+
+    <panel src="assets/hud-panel.png" nine-slice="16" style="flex-direction: row; align-items: center; gap: 14px; padding: 8px 14px">
+      <panel style="flex-direction: row; align-items: center; gap: 5px">
+        <image src="assets/icon-coin.png" style="width: 20px; height: 20px" />
+        <text id="home-coins" role="gold" style="font-size: 14px; font-weight: 800">1,280</text>
+      </panel>
+      <panel style="flex-direction: row; align-items: center; gap: 5px">
+        <image src="assets/icon-gem.png" style="width: 20px; height: 20px" />
+        <text id="home-gems" role="accent" style="font-size: 14px; font-weight: 800">42</text>
+      </panel>
+    </panel>
+  </panel>
+
+  <panel id="home-body" style="flex-grow: 1; flex-basis: 0; min-height: 0; flex-direction: row; gap: 16px">
+    <panel
+      id="home-menu"
+      src="assets/hud-panel.png"
+      nine-slice="16"
+      style="width: 328px; padding: 18px; flex-direction: column; gap: 12px; align-self: center"
+    >
+      <text id="home-menu-title" role="muted" style="font-size: 11px; font-weight: 800">MAIN MENU</text>
+      
+      <button
+        id="home-start"
+        src="assets/menu-btn-primary.png"
+        hover-src="assets/menu-btn-primary-hover.png"
+        pressed-src="assets/menu-btn-primary-pressed.png"
+        nine-slice="18"
+        style="height: 58px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="startGame"
+      >
+        <image src="assets/icon-play.png" style="width: 22px; height: 22px" />
+        <text role="title" style="font-size: 16px; font-weight: 800">开始游戏</text>
+      </button>
+      
+      <button
+        id="home-leaderboard"
+        src="assets/menu-btn.png"
+        hover-src="assets/menu-btn-hover.png"
+        pressed-src="assets/menu-btn-pressed.png"
+        nine-slice="18"
+        style="height: 50px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="openLeaderboard"
+      >
+        <image src="assets/icon-trophy.png" style="width: 22px; height: 22px" />
+        <text role="title" style="font-size: 16px; font-weight: 800">排行榜</text>
+      </button>
+      
+      <button
+        id="home-shop"
+        src="assets/menu-btn.png"
+        hover-src="assets/menu-btn-hover.png"
+        pressed-src="assets/menu-btn-pressed.png"
+        nine-slice="18"
+        style="height: 50px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="openShop"
+      >
+        <image src="assets/icon-shop.png" style="width: 22px; height: 22px" />
+        <text role="title" style="font-size: 16px; font-weight: 800">商店</text>
+      </button>
+      
+      <button
+        id="home-community"
+        src="assets/menu-btn.png"
+        hover-src="assets/menu-btn-hover.png"
+        pressed-src="assets/menu-btn-pressed.png"
+        nine-slice="18"
+        style="height: 50px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="openCommunity"
+      >
+        <image src="assets/icon-users.png" style="width: 22px; height: 22px" />
+        <text role="title" style="font-size: 16px; font-weight: 800">游戏圈</text>
+      </button>
+      <box style="flex-grow: 1" />
+      <text id="home-toast" role="subtitle" style="font-size: 11px; text-align: center; min-height: 16px">选择你的冒险</text>
+    </panel>
+
+    <panel id="home-scene" style="flex-grow: 1; flex-basis: 0; min-height: 0; position: relative">
+      <image
+        id="home-hero"
+        src="assets/hero-token.png"
+        pointer-events="none"
+        style="position: absolute; left: 10%; bottom: 5%; width: 190px; height: 238px"
+      />
+      <image
+        id="home-boss"
+        src="assets/boss-token.png"
+        pointer-events="none"
+        style="position: absolute; right: 6%; top: 12%; width: 200px; height: 214px; opacity: 0.92"
+      />
+      <panel
+        id="home-season-card"
+        src="assets/card-game.png"
+        nine-slice="14"
+        style="position: absolute; right: 4%; bottom: 6%; width: 264px; padding: 12px; flex-direction: column; gap: 6px"
+      >
+        <panel style="flex-direction: row; align-items: center; gap: 8px">
+          <image src="assets/icon-trophy.png" style="width: 22px; height: 22px" />
+          <text role="title" style="font-size: 14px; font-weight: 800">赛季 S12 · 月影遗迹</text>
+        </panel>
+        <text role="subtitle" style="font-size: 11px; line-height: 1.45">通关新关卡提升赛季排名，赢取限定披风与金币奖励。</text>
+        <panel style="flex-direction: row; align-items: center; gap: 6px">
+          <text id="home-best" role="gold" style="font-size: 11px; font-weight: 800">BEST 8,420</text>
+          <text role="muted" style="font-size: 11px">· LV. 12</text>
+        </panel>
+      </panel>
+    </panel>
+  </panel>
+
+  <panel id="home-footer" style="flex-direction: row; justify-content: space-between; padding: 0px 4px">
+    <text role="muted" style="font-size: 11px">NDUI XML HUD · WebGL / ClayGL</text>
+    <text role="muted" style="font-size: 11px">v0.1.0</text>
+  </panel>
+</screen>

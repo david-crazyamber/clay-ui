@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="root" style="flex-direction: column; padding: 24px; gap: 16px; background-color: #070d1b">
+  <text id="title" style="font-size: 28px; font-weight: 700; color: #f8fafc">NDUI Minigame</text>
+  <text id="subtitle" style="font-size: 16px; color: #8fa3c0">NDUI core + glue layer + XML markup</text>
+  <text id="counter" style="font-size: 22px; font-weight: 700; color: #38bdf8">Taps: 0</text>
+  <box id="spacer" style="flex-grow: 1" />
+  <panel
+    id="button"
+    style="padding: 16px 20px; background-color: #0ea5e9; align-items: center; justify-content: center"
+    on-click="tap"
+  >
+    <text id="button-label" style="font-size: 20px; font-weight: 700; color: #ffffff">TAP ME</text>
+  </panel>
+</screen>

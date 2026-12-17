@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="defeat-root" src="assets/bg-defeat.png" style="flex-direction: column; align-items: center; justify-content: center; padding: 16px">
+  <panel
+    id="defeat-panel"
+    src="assets/hud-panel.png"
+    nine-slice="16"
+    style="width: 548px; padding: 22px; flex-direction: column; align-items: center; gap: 8px"
+  >
+    <image src="assets/icon-skull.png" style="width: 66px; height: 66px" />
+    <text style="font-size: 36px; font-weight: 800; color: #fda4af">挑战失败</text>
+    <text id="defeat-level" role="muted" style="font-size: 13px; font-weight: 700">第 6 关 · 幽光沼泽</text>
+    <text id="defeat-message" role="subtitle" style="font-size: 13px; line-height: 1.5; text-align: center">远古树灵的根须吞没了你的身影……调整装备后再来挑战！</text>
+    <panel
+      id="defeat-stats"
+      src="assets/card-game.png"
+      nine-slice="14"
+      style="width: 100%; padding: 14px; flex-direction: column; gap: 8px"
+    >
+      <panel style="flex-direction: row; justify-content: space-between">
+        <text role="muted" style="font-size: 13px">Boss 剩余生命</text>
+        <text id="defeat-boss-hp" role="title" style="font-size: 14px; font-weight: 800">3200 / 5000</text>
+      </panel>
+      <panel style="flex-direction: row; justify-content: space-between">
+        <text role="muted" style="font-size: 13px">造成伤害</text>
+        <text id="defeat-damage" role="accent" style="font-size: 14px; font-weight: 800">0</text>
+      </panel>
+      <panel style="flex-direction: row; justify-content: space-between">
+        <text role="muted" style="font-size: 13px">挑战提示</text>
+        <text role="subtitle" style="font-size: 12px; text-align: right">护盾可格挡重击，及时使用生命药水</text>
+      </panel>
+    </panel>
+    <panel style="flex-direction: row; gap: 10px; padding: 4px 0px 0px 0px">
+      
+      <button
+        id="defeat-retry"
+        src="assets/menu-btn-primary.png"
+        hover-src="assets/menu-btn-primary-hover.png"
+        pressed-src="assets/menu-btn-primary-pressed.png"
+        nine-slice="18"
+        style="height: 48px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="retryLevel"
+      >
+        <image src="assets/icon-play.png" style="width: 22px; height: 22px" />
+        <text role="title" style="font-size: 16px; font-weight: 800">再试一次</text>
+      </button>
+      
+      <button
+        id="defeat-levels"
+        src="assets/menu-btn.png"
+        hover-src="assets/menu-btn-hover.png"
+        pressed-src="assets/menu-btn-pressed.png"
+        nine-slice="18"
+        style="height: 48px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="openLevels"
+      >
+        <image src="assets/icon-quest.png" style="width: 22px; height: 22px" />
+        <text role="title" style="font-size: 16px; font-weight: 800">关卡列表</text>
+      </button>
+      
+      <button
+        id="defeat-home"
+        src="assets/menu-btn.png"
+        hover-src="assets/menu-btn-hover.png"
+        pressed-src="assets/menu-btn-pressed.png"
+        nine-slice="18"
+        style="height: 48px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="backHome"
+      >
+        <image src="assets/icon-home.png" style="width: 22px; height: 22px" />
+        <text role="title" style="font-size: 16px; font-weight: 800">主页</text>
+      </button>
+    </panel>
+  </panel>
+</screen>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="cm-root" src="assets/bg-camp.png" style="flex-direction: column; padding: 16px; gap: 12px">
+  <panel id="cm-top" style="flex-direction: row; align-items: center; gap: 12px">
+
+      <button
+        id="back-btn"
+        src="assets/hud-button.png"
+        hover-src="assets/hud-button-hover.png"
+        pressed-src="assets/hud-button-pressed.png"
+        nine-slice="12"
+        style="width: 40px; height: 40px; align-items: center; justify-content: center"
+        on-click="backHome"
+      >
+        <image src="assets/icon-arrow-left.png" style="width: 20px; height: 20px" />
+      </button>
+    <panel style="flex-direction: column; gap: 1px">
+      <text role="title" style="font-size: 26px; font-weight: 800">游戏圈</text>
+      <text role="accent" style="font-size: 12px; font-weight: 700">分享你的遗迹冒险</text>
+    </panel>
+    <box style="flex-grow: 1" />
+
+    <panel src="assets/hud-panel.png" nine-slice="16" style="flex-direction: row; align-items: center; gap: 14px; padding: 8px 14px">
+      <panel style="flex-direction: row; align-items: center; gap: 5px">
+        <image src="assets/icon-coin.png" style="width: 20px; height: 20px" />
+        <text id="cm-coins" role="gold" style="font-size: 14px; font-weight: 800">1,280</text>
+      </panel>
+      <panel style="flex-direction: row; align-items: center; gap: 5px">
+        <image src="assets/icon-gem.png" style="width: 20px; height: 20px" />
+        <text id="cm-gems" role="accent" style="font-size: 14px; font-weight: 800">42</text>
+      </panel>
+    </panel>
+  </panel>
+
+  <panel id="cm-body" style="flex-grow: 1; flex-basis: 0; min-height: 0; flex-direction: row; gap: 14px">
+    <panel id="cm-main" src="assets/hud-panel.png" nine-slice="16" style="flex-grow: 1; flex-basis: 0; min-width: 0; padding: 14px; flex-direction: column; gap: 10px">
+      <panel style="flex-direction: row; align-items: center; gap: 10px">
+        <text role="title" style="font-size: 16px; font-weight: 800">热门动态</text>
+        <box style="flex-grow: 1" />
+        <text role="muted" style="font-size: 11px">S12 赛季话题</text>
+      </panel>
+      <panel style="flex-direction: column; gap: 10px">
+      <panel src="assets/card-game.png" nine-slice="14" style="padding: 12px; flex-direction: row; gap: 12px; align-items: flex-start">
+        <image src="assets/avatar-rogue.png" style="width: 44px; height: 44px" />
+        <panel style="flex-grow: 1; flex-direction: column; gap: 5px">
+          <panel style="flex-direction: row; align-items: center; gap: 8px">
+            <text role="title" style="font-size: 13px; font-weight: 800">ARIA</text>
+            <text role="muted" style="font-size: 10px">2 分钟前</text>
+            <box style="flex-grow: 1" />
+            <text role="accent" style="font-size: 11px; font-weight: 700">#通关纪念</text>
+          </panel>
+          <text role="chip" style="font-size: 12px; line-height: 1.45">终于用护盾挡下了树灵的重击！第 6 关三星通关，月影小径的风景也太好看了。</text>
+          <text role="muted" style="font-size: 11px">128 赞 · 24 评论</text>
+        </panel>
+      </panel>
+      <panel src="assets/card-game.png" nine-slice="14" style="padding: 12px; flex-direction: row; gap: 12px; align-items: flex-start">
+        <image src="assets/avatar-king.png" style="width: 44px; height: 44px" />
+        <panel style="flex-grow: 1; flex-direction: column; gap: 5px">
+          <panel style="flex-direction: row; align-items: center; gap: 8px">
+            <text role="title" style="font-size: 13px; font-weight: 800">Nova</text>
+            <text role="muted" style="font-size: 10px">18 分钟前</text>
+            <box style="flex-grow: 1" />
+            <text role="accent" style="font-size: 11px; font-weight: 700">#速通挑战</text>
+          </panel>
+          <text role="chip" style="font-size: 12px; line-height: 1.45">月影遗迹全 20 关速通 14 分 32 秒，分享一套火球 + 风暴的连招思路。</text>
+          <text role="muted" style="font-size: 11px">342 赞 · 86 评论</text>
+        </panel>
+      </panel>
+      <panel src="assets/card-game.png" nine-slice="14" style="padding: 12px; flex-direction: row; gap: 12px; align-items: flex-start">
+        <image src="assets/avatar-mage.png" style="width: 44px; height: 44px" />
+        <panel style="flex-grow: 1; flex-direction: column; gap: 5px">
+          <panel style="flex-direction: row; align-items: center; gap: 8px">
+            <text role="title" style="font-size: 13px; font-weight: 800">Lyra</text>
+            <text role="muted" style="font-size: 10px">1 小时前</text>
+            <box style="flex-grow: 1" />
+            <text role="accent" style="font-size: 11px; font-weight: 700">#新手求助</text>
+          </panel>
+          <text role="chip" style="font-size: 12px; line-height: 1.45">幽光沼泽的沼泽怪总是绕后，有没有推荐的走位技巧？</text>
+          <text role="muted" style="font-size: 11px">76 赞 · 41 评论</text>
+        </panel>
+      </panel>
+      </panel>
+      <box style="flex-grow: 1" />
+      <text id="community-toast" role="accent" style="font-size: 12px; text-align: center; min-height: 16px">分享你的高光时刻</text>
+    </panel>
+
+    <panel id="cm-side" src="assets/hud-panel.png" nine-slice="16" style="width: 286px; padding: 16px; flex-direction: column; gap: 10px">
+      <text role="title" style="font-size: 16px; font-weight: 800">本月话题</text>
+      <panel src="assets/card-game.png" nine-slice="14" style="padding: 12px; flex-direction: column; gap: 8px">
+        <text role="chip" style="font-size: 12px; line-height: 1.4"># 月影遗迹速通挑战</text>
+        <text role="chip" style="font-size: 12px; line-height: 1.4"># 我最爱的技能连招</text>
+        <text role="chip" style="font-size: 12px; line-height: 1.4"># 晒出你的结算画面</text>
+        <text role="chip" style="font-size: 12px; line-height: 1.4"># 新手求助站</text>
+      </panel>
+      <text role="subtitle" style="font-size: 12px; line-height: 1.5">在游戏圈与其他冒险者交流配装、关卡路线与速通心得。</text>
+      <box style="flex-grow: 1" />
+      
+      <button
+        id="cm-post-btn"
+        src="assets/menu-btn-primary.png"
+        hover-src="assets/menu-btn-primary-hover.png"
+        pressed-src="assets/menu-btn-primary-pressed.png"
+        nine-slice="18"
+        style="height: 48px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="postMoment"
+      >
+        <image src="assets/icon-users.png" style="width: 22px; height: 22px" />
+        <text role="title" style="font-size: 16px; font-weight: 800">发布动态</text>
+      </button>
+      
+      <button
+        id="cm-home-btn"
+        src="assets/menu-btn.png"
+        hover-src="assets/menu-btn-hover.png"
+        pressed-src="assets/menu-btn-pressed.png"
+        nine-slice="18"
+        style="height: 44px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="backHome"
+      >
+        <image src="assets/icon-home.png" style="width: 22px; height: 22px" />
+        <text role="title" style="font-size: 16px; font-weight: 800">返回主页</text>
+      </button>
+    </panel>
+  </panel>
+</screen>

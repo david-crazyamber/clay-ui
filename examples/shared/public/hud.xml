@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen
+  id="root"
+  role="screen"
+  style="flex-direction: column; padding: 14px; gap: 10px"
+  src="assets/bg-forest.png"
+>
+  <!-- Top HUD row -->
+  <panel id="top-row" style="flex-direction: row; align-items: flex-start; gap: 10px">
+    <panel
+      id="player-panel"
+      src="assets/hud-panel.png"
+      nine-slice="16"
+      style="width: 318px; padding: 10px; flex-direction: row; align-items: center; gap: 10px"
+    >
+      <image id="avatar" src="assets/hero.png" style="width: 56px; height: 56px" />
+      <panel id="player-info" style="flex-grow: 1; flex-basis: 0; flex-direction: column; gap: 4px">
+        <panel id="player-name-row" style="flex-direction: row; align-items: center; gap: 6px">
+          <text id="player-name" role="title" style="font-size: 14px; font-weight: 800">ARIA</text>
+          <text id="player-level" role="accent" style="font-size: 11px; font-weight: 700">Lv. 12</text>
+          <box id="name-spacer" style="flex-grow: 1" />
+          <text id="player-class" role="muted" style="font-size: 10px; font-weight: 700">RANGER</text>
+        </panel>
+        <panel
+          id="hp-bar"
+          src="assets/bar-frame.png"
+          nine-slice="6"
+          style="height: 20px; padding: 3px; overflow: hidden; flex-direction: row"
+        >
+          <image id="hp-fill" src="assets/bar-fill-red.png" style="width: 78%; height: 100%" />
+        </panel>
+        <panel
+          id="mp-bar"
+          src="assets/bar-frame.png"
+          nine-slice="6"
+          style="height: 14px; padding: 3px; overflow: hidden; flex-direction: row"
+        >
+          <image id="mp-fill" src="assets/bar-fill-blue.png" style="width: 46%; height: 100%" />
+        </panel>
+      </panel>
+    </panel>
+
+    <panel
+      id="boss-panel"
+      style="width: 480px; flex-shrink: 1; flex-direction: column; align-items: center; gap: 3px; padding: 2px 0px"
+    >
+      <panel id="boss-head" style="flex-direction: row; align-items: center; gap: 6px">
+        <image id="boss-skull" src="assets/icon-skull.png" style="width: 22px; height: 22px" />
+        <text id="boss-name" role="title" style="font-size: 14px; font-weight: 800">ANCIENT TREANT</text>
+        <text id="boss-phase" role="accent" style="font-size: 10px; font-weight: 700">PHASE 1</text>
+      </panel>
+      <panel
+        id="boss-bar"
+        src="assets/bar-frame.png"
+        nine-slice="6"
+        style="height: 18px; padding: 3px; overflow: hidden; flex-direction: row; align-self: stretch"
+      >
+        <image id="boss-fill" src="assets/bar-fill-boss.png" style="width: 64%; height: 100%" />
+      </panel>
+    </panel>
+
+    <box id="top-spacer" style="flex-grow: 1" />
+
+    <panel id="right-col" style="width: 178px; flex-direction: column; align-items: flex-end; gap: 8px">
+      <panel
+        id="currency"
+        src="assets/hud-panel.png"
+        nine-slice="16"
+        style="flex-direction: row; align-items: center; gap: 14px; padding: 6px 12px"
+      >
+        <panel id="coins" style="flex-direction: row; align-items: center; gap: 5px">
+          <image id="coin-icon" src="assets/icon-coin.png" style="width: 18px; height: 18px" />
+          <text id="coin-count" role="gold" style="font-size: 13px; font-weight: 800">1,280</text>
+        </panel>
+        <panel id="gems" style="flex-direction: row; align-items: center; gap: 5px">
+          <image id="gem-icon" src="assets/icon-gem.png" style="width: 18px; height: 18px" />
+          <text id="gem-count" role="accent" style="font-size: 13px; font-weight: 800">42</text>
+        </panel>
+      </panel>
+
+      <panel
+        id="minimap-panel"
+        src="assets/hud-panel.png"
+        nine-slice="16"
+        style="padding: 8px; flex-direction: column; align-items: center; gap: 4px"
+      >
+        <image id="minimap-img" src="assets/minimap.png" style="width: 104px; height: 104px" />
+        <text id="zone-name" role="muted" style="font-size: 10px; font-weight: 700">MOONLIT RUINS</text>
+      </panel>
+
+      <panel id="sys-buttons" style="flex-direction: row; gap: 8px">
+        <button
+          id="theme-btn"
+          src="assets/hud-button.png"
+          hover-src="assets/hud-button-hover.png"
+          pressed-src="assets/hud-button-pressed.png"
+          nine-slice="12"
+          style="flex-direction: row; align-items: center; gap: 6px; padding: 6px 10px"
+          on-click="toggleTheme"
+        >
+          <image id="theme-icon" src="assets/icon-moon.png" style="width: 16px; height: 16px" />
+          <text id="theme-label" role="title" style="font-size: 11px; font-weight: 800">DUSK</text>
+        </button>
+        <button
+          id="settings-btn"
+          src="assets/hud-button.png"
+          hover-src="assets/hud-button-hover.png"
+          pressed-src="assets/hud-button-pressed.png"
+          nine-slice="12"
+          style="width: 34px; height: 34px; align-items: center; justify-content: center"
+          on-click="openSettings"
+        >
+          <image id="settings-icon" src="assets/icon-settings.png" style="width: 18px; height: 18px" />
+        </button>
+        <button
+          id="surrender-btn"
+          src="assets/hud-button.png"
+          hover-src="assets/hud-button-hover.png"
+          pressed-src="assets/hud-button-pressed.png"
+          nine-slice="12"
+          style="width: 34px; height: 34px; align-items: center; justify-content: center"
+          on-click="surrender"
+        >
+          <image id="surrender-icon" src="assets/icon-exit.png" style="width: 18px; height: 18px" />
+        </button>
+      </panel>
+    </panel>
+  </panel>
+
+  <!-- Middle: quest tracker + combat scene -->
+  <panel
+    id="mid-row"
+    style="flex-grow: 1; flex-basis: 0; min-height: 0; flex-direction: row; align-items: flex-start; gap: 10px"
+  >
+    <panel
+      id="quest-panel"
+      src="assets/hud-panel-parchment.png"
+      nine-slice="16"
+      style="width: 224px; padding: 12px; flex-direction: column; gap: 6px"
+    >
+      <panel id="quest-head" style="flex-direction: row; align-items: center; gap: 6px">
+        <image id="quest-icon" src="assets/icon-scroll.png" style="width: 18px; height: 18px" />
+        <text id="quest-title" style="font-size: 12px; font-weight: 800; color: #3b2a1c">QUEST LOG</text>
+        <box id="quest-spacer" style="flex-grow: 1" />
+        <text id="quest-count" style="font-size: 10px; font-weight: 800; color: #6b4423">2/8</text>
+      </panel>
+
+      <panel id="quest-viewport" style="height: 132px; overflow: hidden; position: relative">
+        <panel
+          id="quest-list-inner"
+          style="position: absolute; left: 0; right: 0; top: 0; flex-direction: column; gap: 4px"
+        >
+          <text
+            id="quest-0"
+            style="font-size: 12px; line-height: 1.3; color: #4a3420; padding: 2px 0px"
+            on-click="selectQuest"
+          >1. Slay the Ancient Treant (0/1)</text>
+          <text
+            id="quest-1"
+            style="font-size: 12px; line-height: 1.3; color: #4a3420; padding: 2px 0px"
+            on-click="selectQuest"
+          >2. Gather Moonstone (1/3)</text>
+          <text
+            id="quest-2"
+            style="font-size: 12px; line-height: 1.3; color: #4a3420; padding: 2px 0px"
+            on-click="selectQuest"
+          >3. Light the Watchtower (0/1)</text>
+          <text
+            id="quest-3"
+            style="font-size: 12px; line-height: 1.3; color: #4a3420; padding: 2px 0px"
+            on-click="selectQuest"
+          >4. Speak with Elder Rowan (2/2)</text>
+          <text
+            id="quest-4"
+            style="font-size: 12px; line-height: 1.3; color: #4a3420; padding: 2px 0px"
+            on-click="selectQuest"
+          >5. Find the Silver Key (0/1)</text>
+          <text
+            id="quest-5"
+            style="font-size: 12px; line-height: 1.3; color: #4a3420; padding: 2px 0px"
+            on-click="selectQuest"
+          >6. Cross the Misty Bridge</text>
+          <text
+            id="quest-6"
+            style="font-size: 12px; line-height: 1.3; color: #4a3420; padding: 2px 0px"
+            on-click="selectQuest"
+          >7. Enter the Sunken Crypt</text>
+          <text
+            id="quest-7"
+            style="font-size: 12px; line-height: 1.3; color: #4a3420; padding: 2px 0px"
+            on-click="selectQuest"
+          >8. Collect 10 Fireflies (3/10)</text>
+        </panel>
+      </panel>
+
+      <panel id="quest-actions" style="flex-direction: row; gap: 6px; align-items: center">
+        <button
+          id="quest-up"
+          src="assets/hud-button.png"
+          hover-src="assets/hud-button-hover.png"
+          pressed-src="assets/hud-button-pressed.png"
+          nine-slice="10"
+          style="width: 28px; height: 24px; align-items: center; justify-content: center"
+          on-click="questScrollUp"
+        >
+          <image id="quest-up-icon" src="assets/icon-arrow-up.png" style="width: 14px; height: 14px" />
+        </button>
+        <button
+          id="quest-down"
+          src="assets/hud-button.png"
+          hover-src="assets/hud-button-hover.png"
+          pressed-src="assets/hud-button-pressed.png"
+          nine-slice="10"
+          style="width: 28px; height: 24px; align-items: center; justify-content: center"
+          on-click="questScrollDown"
+        >
+          <image id="quest-down-icon" src="assets/icon-arrow-down.png" style="width: 14px; height: 14px" />
+        </button>
+        <text id="quest-hint" style="font-size: 10px; font-weight: 700; color: #6b4423; flex-grow: 1; text-align: right">TRACKING</text>
+      </panel>
+    </panel>
+
+    <panel id="scene-area" style="flex-grow: 1; flex-basis: 0; align-self: stretch; min-height: 0; min-width: 0; position: relative">
+      <image
+        id="boss-token"
+        src="assets/boss-token.png"
+        pointer-events="none"
+        style="position: absolute; right: 8%; top: 4%; width: 150px; height: 160px"
+      />
+      <image
+        id="hero-token"
+        src="assets/hero-token.png"
+        pointer-events="none"
+        style="position: absolute; left: 42%; top: 48%; width: 64px; height: 80px"
+      />
+      <text
+        id="toast"
+        role="accent"
+        pointer-events="none"
+        style="position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 13px; font-weight: 800"
+      >Click a skill or item to begin</text>
+    </panel>
+  </panel>
+
+  <!-- Bottom HUD row -->
+  <panel id="bottom-row" style="height: 122px; flex-direction: row; align-items: flex-end; gap: 10px">
+    <panel
+      id="joystick"
+      src="assets/joystick-base.png"
+      style="width: 120px; height: 120px; position: relative"
+      on-pointer-down="joystickDown"
+      on-pointer-move="joystickMove"
+      on-pointer-up="joystickUp"
+      on-pointer-cancel="joystickCancel"
+    >
+      <image
+        id="joystick-thumb"
+        src="assets/joystick-thumb.png"
+        pointer-events="none"
+        style="position: absolute; left: 30px; top: 30px; width: 60px; height: 60px"
+      />
+    </panel>
+
+    <panel
+      id="center-col"
+      style="flex-grow: 1; flex-basis: 0; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end"
+    >
+      <text id="hotbar-hint" role="muted" style="font-size: 10px; font-weight: 700">ITEMS · CLICK TO USE</text>
+      <panel id="hotbar" style="flex-direction: row; gap: 6px">
+        <button
+          id="slot-1"
+          src="assets/slot.png"
+          selected-src="assets/slot-selected.png"
+          nine-slice="12"
+          selected="true"
+          style="width: 52px; height: 52px; align-items: center; justify-content: center; position: relative"
+          on-click="useSlot"
+        >
+          <image id="slot-1-icon" src="assets/icon-potion.png" style="width: 32px; height: 32px" />
+          <text id="slot-1-count" style="position: absolute; right: 4px; bottom: 1px; font-size: 10px; font-weight: 800; color: #ffffff">3</text>
+        </button>
+        <button
+          id="slot-2"
+          src="assets/slot.png"
+          selected-src="assets/slot-selected.png"
+          nine-slice="12"
+          style="width: 52px; height: 52px; align-items: center; justify-content: center; position: relative"
+          on-click="useSlot"
+        >
+          <image id="slot-2-icon" src="assets/icon-mana.png" style="width: 32px; height: 32px" />
+          <text id="slot-2-count" style="position: absolute; right: 4px; bottom: 1px; font-size: 10px; font-weight: 800; color: #ffffff">2</text>
+        </button>
+        <button
+          id="slot-3"
+          src="assets/slot.png"
+          selected-src="assets/slot-selected.png"
+          nine-slice="12"
+          style="width: 52px; height: 52px; align-items: center; justify-content: center; position: relative"
+          on-click="useSlot"
+        >
+          <image id="slot-3-icon" src="assets/icon-scroll.png" style="width: 32px; height: 32px" />
+          <text id="slot-3-count" style="position: absolute; right: 4px; bottom: 1px; font-size: 10px; font-weight: 800; color: #ffffff">1</text>
+        </button>
+        <button
+          id="slot-4"
+          src="assets/slot.png"
+          selected-src="assets/slot-selected.png"
+          nine-slice="12"
+          style="width: 52px; height: 52px; align-items: center; justify-content: center; position: relative"
+          on-click="useSlot"
+        >
+          <image id="slot-4-icon" src="assets/icon-key.png" style="width: 32px; height: 32px" />
+          <text id="slot-4-count" style="position: absolute; right: 4px; bottom: 1px; font-size: 10px; font-weight: 800; color: #ffffff">1</text>
+        </button>
+        <button
+          id="slot-5"
+          src="assets/slot.png"
+          selected-src="assets/slot-selected.png"
+          nine-slice="12"
+          style="width: 52px; height: 52px; align-items: center; justify-content: center; position: relative"
+          on-click="useSlot"
+        >
+          <image id="slot-5-icon" src="assets/icon-coin.png" style="width: 32px; height: 32px" />
+          <text id="slot-5-count" style="position: absolute; right: 4px; bottom: 1px; font-size: 10px; font-weight: 800; color: #ffffff">1,280</text>
+        </button>
+        <button
+          id="slot-6"
+          src="assets/slot.png"
+          selected-src="assets/slot-selected.png"
+          nine-slice="12"
+          style="width: 52px; height: 52px; align-items: center; justify-content: center; position: relative"
+          on-click="useSlot"
+        >
+          <image id="slot-6-icon" src="assets/icon-gem.png" style="width: 32px; height: 32px" />
+          <text id="slot-6-count" style="position: absolute; right: 4px; bottom: 1px; font-size: 10px; font-weight: 800; color: #ffffff">42</text>
+        </button>
+      </panel>
+    </panel>
+
+    <panel id="skills" style="flex-direction: row; align-items: flex-end; gap: 8px">
+      <button
+        id="skill-slash"
+        src="assets/skill-slot.png"
+        hover-src="assets/skill-slot-hover.png"
+        pressed-src="assets/skill-slot-pressed.png"
+        style="width: 66px; height: 66px; align-items: center; justify-content: center; position: relative"
+        on-click="castSkill"
+      >
+        <image id="skill-slash-icon" src="assets/icon-sword.png" style="width: 34px; height: 34px" />
+        <panel
+          id="skill-slash-cd"
+          visible="false"
+          style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(4, 8, 18, 0.68); align-items: center; justify-content: center"
+        >
+          <text id="skill-slash-cd-text" style="font-size: 15px; font-weight: 800; color: #ffffff">0.0</text>
+        </panel>
+      </button>
+      <button
+        id="skill-fire"
+        src="assets/skill-slot.png"
+        hover-src="assets/skill-slot-hover.png"
+        pressed-src="assets/skill-slot-pressed.png"
+        style="width: 66px; height: 66px; align-items: center; justify-content: center; position: relative"
+        on-click="castSkill"
+      >
+        <image id="skill-fire-icon" src="assets/icon-fire.png" style="width: 34px; height: 34px" />
+        <panel
+          id="skill-fire-cd"
+          visible="false"
+          style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(4, 8, 18, 0.68); align-items: center; justify-content: center"
+        >
+          <text id="skill-fire-cd-text" style="font-size: 15px; font-weight: 800; color: #ffffff">0.0</text>
+        </panel>
+      </button>
+      <button
+        id="skill-shield"
+        src="assets/skill-slot.png"
+        hover-src="assets/skill-slot-hover.png"
+        pressed-src="assets/skill-slot-pressed.png"
+        style="width: 66px; height: 66px; align-items: center; justify-content: center; position: relative"
+        on-click="castSkill"
+      >
+        <image id="skill-shield-icon" src="assets/icon-shield.png" style="width: 34px; height: 34px" />
+        <panel
+          id="skill-shield-cd"
+          visible="false"
+          style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(4, 8, 18, 0.68); align-items: center; justify-content: center"
+        >
+          <text id="skill-shield-cd-text" style="font-size: 15px; font-weight: 800; color: #ffffff">0.0</text>
+        </panel>
+      </button>
+      <button
+        id="skill-dash"
+        src="assets/skill-slot.png"
+        hover-src="assets/skill-slot-hover.png"
+        pressed-src="assets/skill-slot-pressed.png"
+        style="width: 66px; height: 66px; align-items: center; justify-content: center; position: relative"
+        on-click="castSkill"
+      >
+        <image id="skill-dash-icon" src="assets/icon-dash.png" style="width: 34px; height: 34px" />
+        <panel
+          id="skill-dash-cd"
+          visible="false"
+          style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(4, 8, 18, 0.68); align-items: center; justify-content: center"
+        >
+          <text id="skill-dash-cd-text" style="font-size: 15px; font-weight: 800; color: #ffffff">0.0</text>
+        </panel>
+      </button>
+    </panel>
+  </panel>
+</screen>

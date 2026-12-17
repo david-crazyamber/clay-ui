@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen id="victory-root" src="assets/bg-victory.png" style="flex-direction: column; align-items: center; justify-content: center; padding: 16px">
+  <panel
+    id="victory-panel"
+    src="assets/hud-panel.png"
+    nine-slice="16"
+    style="width: 560px; padding: 22px; flex-direction: column; align-items: center; gap: 8px"
+  >
+    <image src="assets/logo.png" style="width: 64px; height: 64px" />
+    <text role="title" style="font-size: 36px; font-weight: 800">挑战胜利</text>
+    <text id="victory-level" role="accent" style="font-size: 13px; font-weight: 800">第 6 关 · 幽光沼泽</text>
+    <panel style="flex-direction: row; gap: 8px; align-items: center; padding: 4px 0px">
+      <image id="victory-star-1" src="assets/star-gold.png" style="width: 54px; height: 54px" />
+      <image id="victory-star-2" src="assets/star-gold.png" style="width: 54px; height: 54px" />
+      <image id="victory-star-3" src="assets/star-gold.png" style="width: 54px; height: 54px" />
+    </panel>
+    <panel
+      id="victory-stats"
+      src="assets/card-game.png"
+      nine-slice="14"
+      style="width: 100%; padding: 14px; flex-direction: column; gap: 8px"
+    >
+      <panel style="flex-direction: row; justify-content: space-between">
+        <text role="muted" style="font-size: 13px">得分</text>
+        <text id="victory-score" role="gold" style="font-size: 17px; font-weight: 800">0</text>
+      </panel>
+      <panel style="flex-direction: row; justify-content: space-between">
+        <text role="muted" style="font-size: 13px">用时</text>
+        <text id="victory-time" role="title" style="font-size: 14px; font-weight: 800">00:00</text>
+      </panel>
+      <panel style="flex-direction: row; justify-content: space-between">
+        <text role="muted" style="font-size: 13px">剩余生命</text>
+        <text id="victory-hp" role="title" style="font-size: 14px; font-weight: 800">0%</text>
+      </panel>
+      <panel style="flex-direction: row; justify-content: space-between; align-items: center">
+        <text role="muted" style="font-size: 13px">获得奖励</text>
+        <panel style="flex-direction: row; align-items: center; gap: 6px">
+          <image src="assets/icon-coin.png" style="width: 18px; height: 18px" />
+          <text id="victory-coins" role="gold" style="font-size: 15px; font-weight: 800">+0</text>
+        </panel>
+      </panel>
+    </panel>
+    <panel style="flex-direction: row; gap: 10px; padding: 4px 0px 0px 0px">
+      
+      <button
+        id="victory-next"
+        src="assets/menu-btn-primary.png"
+        hover-src="assets/menu-btn-primary-hover.png"
+        pressed-src="assets/menu-btn-primary-pressed.png"
+        nine-slice="18"
+        style="height: 48px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="nextLevel"
+      >
+        <image src="assets/icon-play.png" style="width: 22px; height: 22px" />
+        <text role="title" style="font-size: 16px; font-weight: 800">下一关</text>
+      </button>
+      
+      <button
+        id="victory-levels"
+        src="assets/menu-btn.png"
+        hover-src="assets/menu-btn-hover.png"
+        pressed-src="assets/menu-btn-pressed.png"
+        nine-slice="18"
+        style="height: 48px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="openLevels"
+      >
+        <image src="assets/icon-quest.png" style="width: 22px; height: 22px" />
+        <text role="title" style="font-size: 16px; font-weight: 800">关卡列表</text>
+      </button>
+      
+      <button
+        id="victory-home"
+        src="assets/menu-btn.png"
+        hover-src="assets/menu-btn-hover.png"
+        pressed-src="assets/menu-btn-pressed.png"
+        nine-slice="18"
+        style="height: 48px; padding: 0px 18px; flex-direction: row; align-items: center; justify-content: center; gap: 10px"
+        on-click="backHome"
+      >
+        <image src="assets/icon-home.png" style="width: 22px; height: 22px" />
+        <text role="title" style="font-size: 16px; font-weight: 800">主页</text>
+      </button>
+    </panel>
+  </panel>
+</screen>

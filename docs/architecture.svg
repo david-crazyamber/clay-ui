@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="880" viewBox="0 0 1280 880">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .title { font-size: 20px; font-weight: 700; }
+      .subtitle { font-size: 13px; font-weight: 600; fill: #334155; }
+      .body { font-size: 13px; fill: #334155; }
+      .small { font-size: 12px; fill: #475569; }
+      .label { font-size: 13px; font-weight: 600; fill: #0f172a; }
+      .sublabel { font-size: 12px; fill: #475569; }
+      .box { stroke-width: 2; rx: 16; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="880" fill="#f8fafc"/>
+  <text x="40" y="34" style="font-size:16px;font-weight:700;fill:#64748b">NDUI 架构</text>
+
+  <!-- Example / Business -->
+  <g filter="url(#shadow)">
+    <rect class="box" x="380" y="46" width="520" height="150" fill="#eef2ff" stroke="#6366f1"/>
+  </g>
+  <text class="title" x="404" y="80">Example / 业务层</text>
+  <text class="body" x="404" y="108">· 实例化 NDUI 核心库与平台胶水层</text>
+  <text class="body" x="404" y="132">· 传入 hud.xml 位置，调用 load；业务状态与界面操作</text>
+  <text class="body" x="404" y="156">· 注册回调，驱动渲染与交互</text>
+
+  <!-- Interface data -->
+  <g filter="url(#shadow)">
+    <rect class="box" x="34" y="352" width="150" height="148" fill="#ecfdf5" stroke="#22c55e"/>
+  </g>
+  <text class="subtitle" x="54" y="384">界面数据</text>
+  <text class="body" x="54" y="410">hud.xml</text>
+  <text class="body" x="54" y="432">assets/*.png</text>
+  <text class="small" x="54" y="460">XML + 贴图资源</text>
+  <text class="small" x="54" y="480">由 load 读取解析</text>
+
+  <line x1="184" y1="426" x2="236" y2="426" stroke="#15803d" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <text class="sublabel" x="190" y="414" fill="#15803d">读取</text>
+
+  <!-- NDUI core library -->
+  <g filter="url(#shadow)">
+    <rect class="box" x="240" y="296" width="850" height="260" fill="#eff6ff" stroke="#2563eb"/>
+  </g>
+  <text class="title" x="264" y="332">NDUI 核心库</text>
+  <text class="sublabel" x="404" y="331">平台无关 · 解析、布局、渲染命令、命中与事件</text>
+
+  <!-- load panel -->
+  <rect x="264" y="352" width="240" height="180" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text class="subtitle" x="280" y="378">load(xmlLocation)</text>
+  <text class="body" x="280" y="404">1. 读取 XML 文件</text>
+  <text class="body" x="280" y="428">2. 解析 XML → UINode 树</text>
+  <text class="body" x="280" y="452">3. LayoutProvider 计算布局</text>
+  <text class="body" x="280" y="476">4. 生成完整 UI 数据：</text>
+  <text class="small" x="294" y="498">节点 / 样式 / 布局矩形 / 绘制命令</text>
+  <text class="small" x="280" y="520">→ 交给 core 使用</text>
+
+  <!-- core panel -->
+  <rect x="520" y="352" width="290" height="180" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text class="subtitle" x="536" y="378">core</text>
+  <text class="body" x="536" y="404">· 节点树 / 样式 / 状态 / 主题</text>
+  <text class="body" x="536" y="428">· 布局编排与脏标记</text>
+  <text class="body" x="536" y="452">· 渲染命令生成 · 裁剪</text>
+  <text class="body" x="536" y="476">· 命中检测</text>
+  <text class="body" x="536" y="500">· 事件分发与回调触发</text>
+
+  <!-- adapters panel -->
+  <rect x="826" y="352" width="240" height="180" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text class="subtitle" x="842" y="378">可替换能力</text>
+  <text class="body" x="842" y="404">· LayoutProvider</text>
+  <text class="small" x="856" y="424">flex-js（纯 JS）/ taffy</text>
+  <text class="body" x="842" y="450">· TextMeasurer</text>
+  <text class="small" x="856" y="470">text-canvas</text>
+  <text class="body" x="842" y="496">· Resource / TextureHandle</text>
+  <text class="small" x="856" y="516">不透明句柄</text>
+
+  <!-- Glue layer -->
+  <g filter="url(#shadow)">
+    <rect class="box" x="380" y="656" width="520" height="150" fill="#fffbeb" stroke="#f59e0b"/>
+  </g>
+  <text class="title" x="404" y="690">胶水层 / 平台适配器</text>
+  <text class="body" x="404" y="718">· render：WebGL / ClayGL / 小游戏 canvas 绘制</text>
+  <text class="body" x="404" y="742">· 输入消息：鼠标 / 键盘 / 触摸事件归一化</text>
+  <text class="body" x="404" y="766">· 回调消息上报：按钮点击等事件</text>
+
+  <!-- Arrows Example <-> NDUI -->
+  <line x1="500" y1="196" x2="500" y2="292" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <text class="label" x="512" y="230">load(hud.xml 位置)</text>
+  <text class="sublabel" x="512" y="250">UI 操作 API · 渲染驱动</text>
+
+  <!-- NDUI <-> Glue -->
+  <line x1="520" y1="556" x2="520" y2="652" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text class="label" x="532" y="596">绘制命令 / render</text>
+  <text class="sublabel" x="532" y="616">输出到平台绘制实现</text>
+
+  <line x1="760" y1="656" x2="760" y2="560" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text class="label" x="772" y="596">鼠标 / 键盘 / 触摸输入消息</text>
+  <text class="sublabel" x="772" y="616">由 core 做命中与事件分发</text>
+
+  <!-- Example <-> Glue (right side routed) -->
+  <path d="M 900 106 H 1150 V 700 H 904" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+  <text class="label" x="920" y="84">实例化 · 注册回调</text>
+
+  <path d="M 900 764 H 1198 V 176 H 904" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+  <text class="label" x="990" y="800">回调消息（按钮点击等）· 输入上报</text>
+
+  <!-- Legend -->
+  <g>
+    <rect x="34" y="676" width="280" height="128" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text class="subtitle" x="52" y="702">图例</text>
+    <line x1="52" y1="722" x2="92" y2="722" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+    <text class="small" x="102" y="726">调用 / 数据方向</text>
+    <line x1="52" y1="750" x2="92" y2="750" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <text class="small" x="102" y="754">核心库与胶水层交互</text>
+    <line x1="52" y1="778" x2="92" y2="778" stroke="#b45309" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+    <text class="small" x="102" y="782">业务层与胶水层交互</text>
+  </g>
+</svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070b1c"/>
+      <stop offset="0.45" stop-color="#131f3e"/>
+      <stop offset="0.72" stop-color="#29355f"/>
+      <stop offset="1" stop-color="#16203b"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="0.72" cy="0.22" r="0.5">
+      <stop offset="0" stop-color="#cfe4ff" stop-opacity="0.55"/>
+      <stop offset="0.35" stop-color="#7aa7e8" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#7aa7e8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moon" cx="0.38" cy="0.34" r="0.75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#e8edff"/>
+      <stop offset="1" stop-color="#b9c7ee"/>
+    </radialGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24335c"/>
+      <stop offset="1" stop-color="#111a33"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101a33"/>
+      <stop offset="1" stop-color="#070c1b"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101c3a"/>
+      <stop offset="0.5" stop-color="#0a1329"/>
+      <stop offset="1" stop-color="#060a17"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fc4ff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#9fc4ff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#9fc4ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.46" r="0.72">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.62"/>
+    </radialGradient>
+    <linearGradient id="pathG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d6fa3" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#2a355c" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#sky)"/>
+  <g fill="#dbeafe">
+    <circle cx="40" cy="34" r="1.2" opacity="0.7"/>
+    <circle cx="96" cy="72" r="0.9" opacity="0.5"/>
+    <circle cx="164" cy="28" r="1.4" opacity="0.65"/>
+    <circle cx="228" cy="58" r="0.8" opacity="0.45"/>
+    <circle cx="286" cy="22" r="1.1" opacity="0.7"/>
+    <circle cx="342" cy="70" r="0.9" opacity="0.5"/>
+    <circle cx="388" cy="36" r="1.3" opacity="0.6"/>
+    <circle cx="540" cy="52" r="1.1" opacity="0.6"/>
+    <circle cx="590" cy="96" r="0.9" opacity="0.45"/>
+    <circle cx="606" cy="26" r="1.4" opacity="0.55"/>
+    <circle cx="130" cy="116" r="0.8" opacity="0.35"/>
+    <circle cx="430" cy="118" r="0.8" opacity="0.35"/>
+  </g>
+  <rect width="640" height="400" fill="url(#moonGlow)"/>
+  <circle cx="460" cy="88" r="44" fill="#cfe0ff" opacity="0.18"/>
+  <circle cx="460" cy="88" r="30" fill="url(#moon)"/>
+  <circle cx="452" cy="80" r="6" fill="#b5c3e8" opacity="0.45"/>
+  <circle cx="470" cy="96" r="4" fill="#b5c3e8" opacity="0.4"/>
+  <circle cx="466" cy="76" r="2.5" fill="#b5c3e8" opacity="0.35"/>
+  <path d="M0 226 L52 178 L98 210 L150 152 L206 206 L262 168 L318 214 L372 176 L430 214 L488 172 L544 208 L596 170 L640 200 L640 400 L0 400 Z" fill="url(#far)" opacity="0.9"/>
+  <path d="M0 260 L70 214 L118 244 L188 196 L242 240 L306 212 L364 250 L444 206 L504 244 L566 214 L640 248 L640 400 L0 400 Z" fill="url(#near)" opacity="0.92"/>
+  <rect y="230" width="640" height="80" fill="url(#mist)"/>
+  <path d="M0 292 Q120 270 220 288 Q340 306 460 282 Q560 264 640 284 L640 400 L0 400 Z" fill="url(#ground)"/>
+  <path d="M300 400 Q322 340 300 300 Q286 274 322 256 Q346 244 330 226 L346 226 Q362 246 338 262 Q308 282 336 320 Q372 366 372 400 Z" fill="url(#pathG)"/>
+  <g fill="#060b18">
+    <path d="M36 320 L52 262 L68 320 Z"/>
+    <path d="M52 320 L70 240 L88 320 Z"/>
+    <path d="M76 324 L94 270 L112 324 Z"/>
+    <path d="M104 318 L120 254 L136 318 Z"/>
+    <path d="M128 324 L142 282 L156 324 Z"/>
+    <path d="M520 318 L538 264 L556 318 Z"/>
+    <path d="M550 322 L570 246 L590 322 Z"/>
+    <path d="M584 318 L602 272 L620 318 Z"/>
+    <path d="M610 324 L626 284 L640 324 Z"/>
+  </g>
+  <g fill="#040814" opacity="0.92">
+    <path d="M0 400 L0 316 L14 340 L26 296 L42 344 L58 310 L74 350 L88 336 L104 400 Z"/>
+    <path d="M640 400 L640 306 L622 340 L608 292 L592 346 L574 310 L556 352 L540 332 L524 400 Z"/>
+    <path d="M204 400 L218 356 L230 380 L244 346 L258 388 L270 364 L286 400 Z"/>
+    <path d="M400 400 L414 358 L428 384 L442 348 L456 388 L470 366 L484 400 Z"/>
+  </g>
+  <g fill="#1b2a48" opacity="0.85">
+    <rect x="130" y="252" width="14" height="58" rx="2"/>
+    <rect x="120" y="246" width="34" height="10" rx="3"/>
+    <rect x="142" y="230" width="8" height="24" rx="2" opacity="0.7"/>
+    <rect x="486" y="248" width="18" height="66" rx="2"/>
+    <rect x="478" y="240" width="34" height="10" rx="3"/>
+  </g>
+  <g fill="#ffe9a8">
+    <circle cx="214" cy="286" r="1.6" opacity="0.85"/>
+    <circle cx="252" cy="312" r="1.1" opacity="0.6"/>
+    <circle cx="414" cy="298" r="1.7" opacity="0.8"/>
+    <circle cx="372" cy="330" r="1.1" opacity="0.55"/>
+    <circle cx="474" cy="326" r="1.3" opacity="0.7"/>
+    <circle cx="160" cy="348" r="1.2" opacity="0.6"/>
+    <circle cx="300" cy="356" r="1.4" opacity="0.65"/>
+    <circle cx="520" cy="352" r="1.1" opacity="0.55"/>
+  </g>
+  <rect width="640" height="400" fill="url(#vignette)"/>
+</svg>
